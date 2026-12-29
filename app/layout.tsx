@@ -20,7 +20,7 @@ const figtree = Figtree({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Kaşif Yazılım | Kurumsal web sitesi ve Google Ads, abonelik ya da tek seferlik paketle",
+    default: "Kaşif Yazılım Gaziantep | Web, AKINSOFT, teknik servis ve siber güvenlik",
     template: "%s | Kaşif Yazılım",
   },
   description: site.description,

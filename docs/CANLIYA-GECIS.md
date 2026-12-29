@@ -25,9 +25,13 @@ Sözleşmeler ve yasal metinler yazıldı (`lib/legal-docs.ts`, `docs/taahhutnam
 - [ ] `BLOB_READ_WRITE_TOKEN` (Vercel Blob mağazası **private**). Yoksa yükleme canlıda bilerek hata verir
 - [ ] `RESEND_API_KEY`, `EMAIL_FROM` (Resend'de doğrulanmış alan adı: SPF ve DKIM kayıtları), `ADMIN_EMAIL`
 - [ ] `CRON_SECRET`
+- [ ] `FINORA_LICENSE_SEED` (Sensitive). Programdaki `lisans.pub` ile aynı çiftten; ilk lisans programda denenmeden müşteriye verilmez
+- [ ] `FINORA_VERSION`, `FINORA_DOWNLOAD_URL`, `FINORA_SHA256` (değişince yeniden dağıtım gerekir)
 - [ ] Geliştirmede kullanılan Neon şifresi döndürüldü (sohbette paylaşılmıştı)
 
 ## 4. Veritabanı ve yönetici
+- [ ] Adım sırası: `E:\Finora\docs\yayin-plani.md`
+- [ ] `0008` ve `0009_finora_licenses` önce ayrı bir Neon dalında denendi, yedek alındı
 - [ ] `npm run db:migrate` üretim veritabanında çalıştı
 - [ ] `npm run db:seed` ile paketler oluştu
 - [ ] Yönetici hesabı `/kayit` ile açıldı, `npm run db:make-admin -- <e-posta>` ile yetki verildi

@@ -35,10 +35,14 @@ async function Content({ params }: { params: Promise<{ slug: string }> }) {
     <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-24 pt-14 md:grid-cols-[1fr_1.4fr] md:pt-20">
       <div className="h-fit md:sticky md:top-8">
         <h1 className="display text-4xl text-emaye sm:text-5xl">Abonelik</h1>
-        <div className="levha mt-8 bg-tabela p-6">
+        <div className="levha mt-8 bg-ikincil p-6">
           <p className="ui text-xl">{pkg.name}</p>
-          <p className="display mt-4 text-4xl">{formatTL(pkg.monthlyPriceKurus)}</p>
-          <p className="mt-1">aylık</p>
+          {pkg.monthlyPriceKurus !== null ? (
+            <>
+              <p className="display mt-4 text-4xl">{formatTL(pkg.monthlyPriceKurus)}</p>
+              <p className="mt-1">aylık</p>
+            </>
+          ) : null}
           <ul className="mt-5 space-y-2 border-t-2 border-murekkep pt-5">
             <li>{COMMITMENT_MONTHS} ay taahhüt, her ay karttan otomatik çekim</li>
             <li>Memnun kalmazsanız {COMMITMENT_MONTHS} ay içinde iptal talebi açarsınız</li>

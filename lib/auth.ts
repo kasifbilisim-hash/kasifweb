@@ -8,6 +8,8 @@ import { createElement } from "react";
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema }),
+  // Site www adresinde açılır; BETTER_AUTH_URL hangisi olursa olsun iki adresten de giriş yapılabilsin.
+  trustedOrigins: ["https://www.kasifyazilim.com.tr", "https://kasifyazilim.com.tr"],
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 8,

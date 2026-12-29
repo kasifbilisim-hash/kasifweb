@@ -5,7 +5,7 @@ import { CtaBand, PackageGrid } from "@/components/sections";
 import { getPackages } from "@/lib/packages";
 
 export const metadata: Metadata = {
-  title: "Paketler ve fiyatlar",
+  title: "Paketler",
   description:
     "Kurumsal web sitesi ve Google Ads yönetimi paketleri. 12 ay taahhüt, aylık otomatik ödeme. Reklam bütçesi müşteriye aittir.",
   alternates: { canonical: "/paketler" },
@@ -26,8 +26,8 @@ export default async function PaketlerPage() {
     <>
       <PageHead
         eyebrow="Paketler"
-        title="Açık fiyat, açık koşullar"
-        lead="Abonelik paketlerinde fiyatlar aylıktır ve abonelik 12 aylıktır; tek seferlik paketlerde fiyat bir defa ödenir. Fiyatlara KDV dahil değildir."
+        title="Paketler ve koşullar"
+        lead="Abonelik paketlerinde ödeme aylıktır ve taahhüt 12 aydır; tek seferlik paketlerde bir kez ödersiniz. Fiyat için arayın ya da WhatsApp'tan yazın."
       />
       <section className="mx-auto max-w-6xl px-5 py-16">
         <PackageGrid packages={packages} />

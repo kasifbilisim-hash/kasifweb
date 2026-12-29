@@ -25,7 +25,7 @@ export function SiteFooter() {
         <div>
           <Logo light />
           <p className="mt-5 max-w-xs text-beyaz/80">
-            Web sitenizi kurar, Google reklamınızı yönetiriz. Reklam bütçesi sizin, hizmet bedeli bizim. Alan adınız her zaman sizde kalır.
+            Web sitesi, AKINSOFT çözümleri, bilgisayar servisi, siber güvenlik, bulut yedekleme ve sunucu. Gaziantep Şahinbey.
           </p>
           <div className="mt-6"><ContactPair surface="dark" size="sm" /></div>
           <Link href="/giris" className="ui mt-5 inline-block text-beyaz/80 underline underline-offset-4 hover:text-beyaz">Müşteri girişi</Link>

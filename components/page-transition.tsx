@@ -86,7 +86,7 @@ export function PageTransition() {
         ))}
       </div>
       <div className="absolute inset-0 grid place-items-center">
-        <div className="border-4 border-tabela bg-gece p-6 shadow-[8px_8px_0_#0a2319]">
+        <div className="border-4 border-tabela bg-gece p-6 shadow-[8px_8px_0_var(--gece)]">
           <LogoMark height={64} color="sari" />
         </div>
       </div>

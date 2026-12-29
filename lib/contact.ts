@@ -19,7 +19,7 @@ export function normalizePhone(input: string): string | null {
   return n.length >= 11 && n.length <= 15 ? n : null; // başka ülke numarası
 }
 
-export const DEFAULT_WA_MESSAGE = "Merhaba, web sitesi ve Google Ads paketleri hakkında bilgi almak istiyorum.";
+export const DEFAULT_WA_MESSAGE = "Merhaba, hizmetleriniz hakkında bilgi almak istiyorum.";
 export const packageWaMessage = (name: string) => `Merhaba, "${name}" hakkında bilgi almak istiyorum.`;
 
 export type Contact = {

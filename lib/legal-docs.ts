@@ -316,6 +316,7 @@ export const kvkk: LegalDoc = {
         "Firma ve fatura: ticari unvan, vergi dairesi ve numarası, adres",
         "Müşteri işlemi: aldığınız paket, abonelik ve ödeme durumu, destek talepleri ve mesajlar, panelde yaptığınız işlemler, yüklediğiniz belgeler (taahhütname, logo, fotoğraf, fatura)",
         "İşlem güvenliği: IP adresi, tarayıcı bilgisi, oturum kayıtları, sözleşme onay kayıtları (belge, sürüm, tarih, IP)",
+        "Finora lisansı: lisans seri numarası, bilgisayarınızın cihaz kodu, program sürümü ve son denetim zamanı. Muhasebe programınızdaki kayıtlar bize iletilmez",
         "Ödeme: kart bilgileriniz yalnızca ödeme kuruluşu iyzico'nun güvenli formuna girilir ve bizde saklanmaz; biz yalnızca ödemenin sonucunu, tutarını ve tarihini alırız",
         "Başlangıç formu: sitenizde ve reklamlarınızda kullanılacak firma tanıtımı, sektör, hizmetler, bölge, alan adı ve reklam hedefleri gibi bilgiler",
       ],
@@ -325,6 +326,7 @@ export const kvkk: LegalDoc = {
       paragraphs: ["Kişisel verileriniz şu amaçlarla işlenir:"],
       list: [
         "Abonelik sözleşmesinin kurulması ve ifası, sitenizin tasarlanması, yayınlanması ve bakımı, Google Ads hesabınızın yönetilmesi",
+        "Finora lisansının verilmesi, denetlenmesi, yenilenmesi ve durdurulması",
         "Ödemelerin tahsili, faturalandırma ve muhasebe kayıtlarının tutulması",
         "Destek taleplerinin yanıtlanması, sizinle iletişim kurulması ve işlem bildirimlerinin (ödeme, proje aşaması, destek yanıtı) gönderilmesi",
         "Yasal yükümlülüklerin yerine getirilmesi (vergi, tüketici mevzuatı) ve talep halinde yetkili makamlara bilgi verilmesi",

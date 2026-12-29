@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const principles = [
-  { t: "Fiyat saklanmaz", d: "Aylık bedel, taahhüt süresi ve neyin dahil olmadığı sitede açıkça yazar. Sözleşmede sürpriz yoktur." },
+  { t: "Koşullar baştan bellidir", d: "Taahhüt süresi ve neyin dahil olmadığı sitede yazar, bedeli sözleşmeden önce söyleriz. Sözleşmede sürpriz yoktur." },
   { t: "Sizin olan sizde kalır", d: "Alan adı, Google Ads hesabı ve içerikleriniz size aittir. Abonelik bitse de kaybetmezsiniz." },
   { t: "Garanti vermediğimiz şeyi vermeyiz", d: "Sıralama, tıklama ya da satış garantisi vermeyiz. Ölçülebilir iş yapar, neyin olduğunu şeffaf anlatırız." },
   { t: "Karar sizde", d: "Tasarımı siz onaylarsınız, reklam bütçesini siz belirlersiniz, memnun kalmazsanız iptal talebi açarsınız." },
@@ -20,7 +20,7 @@ const principles = [
 export default function HakkimizdaPage() {
   return (
     <>
-      <PageHead eyebrow="Kaşif Yazılım" title="Web sitesini ve reklamı tek elden yürütüyoruz" lead="Siteyi bir kez teslim edip kaybolmuyoruz. Aylık abonelikle çalışıyoruz: tasarım, yayın, bakım, destek ve (ikinci pakette) reklam yönetimi abonelik boyunca bizde." />
+      <PageHead eyebrow="Kaşif Yazılım" title="Web, program ve bilgisayar işlerini tek elden yürütüyoruz" lead="Gaziantep'te web sitesi ve Google Ads yanında AKINSOFT bayiliği, bilgisayar servisi, güvenlik, yedekleme ve sunucu işleri yapıyoruz. Web tarafında siteyi bir kez teslim edip kaybolmuyoruz. Aylık abonelikle çalışıyoruz: tasarım, yayın, bakım, destek ve (ikinci pakette) reklam yönetimi abonelik boyunca bizde." />
 
       <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1fr_1.5fr]">
         <SectionHead title="Neden abonelik" />

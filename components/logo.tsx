@@ -3,7 +3,7 @@ import Image from "next/image";
 /*
  * Kaşif Yazılım logosu: markanın kendi tasarımı (public/logo). Orijinalden şeffaf parçalara ayrıldı:
  *   isaret-*  K işareti (392x365)      yazi-*  KAŞİF + YAZILIM yazısı (748x272)      tam-*  üst üste tam logo (748x675)
- * Renkler: koyu (marka yeşili), beyaz, sari (tabela sarısı). Koyu zeminde işaret sarı, yazı beyaz kullanılır.
+ * Renkler: koyu (lacivert, #243746), beyaz, sari (tabela sarısı, #f2b705; küçük vurgu için). Koyu zeminde işaret sarı, yazı beyaz kullanılır.
  */
 export type LogoColor = "koyu" | "beyaz" | "sari";
 

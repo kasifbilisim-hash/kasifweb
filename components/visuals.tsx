@@ -126,7 +126,7 @@ export function PanelMock() {
 }
 
 /** Basit çizgi pictogramlar: aynı kalınlık ve ızgarada, yalnızca anlamı olan yerde kullanılır. */
-export function Pictogram({ name, className = "h-7 w-7" }: { name: "alan" | "kart" | "iptal" | "panel" | "tasarim" | "reklam" | "bakim" | "arama"; className?: string }) {
+export function Pictogram({ name, className = "h-7 w-7" }: { name: "alan" | "kart" | "iptal" | "panel" | "tasarim" | "reklam" | "bakim" | "arama" | "program" | "servis" | "guvenlik" | "yedek" | "sunucu"; className?: string }) {
   const common = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "square" as const, strokeLinejoin: "miter" as const };
   const paths: Record<string, ReactNode> = {
     alan: (<><circle cx="12" cy="12" r="9" {...common} /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" {...common} /></>),
@@ -137,10 +137,134 @@ export function Pictogram({ name, className = "h-7 w-7" }: { name: "alan" | "kar
     reklam: (<><path d="M3 11v4l12 4V7L3 11zM15 9a4 4 0 0 1 0 6M7 15v4" {...common} /></>),
     bakim: (<><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5 2.5-2.5z" {...common} /></>),
     arama: (<><circle cx="10.5" cy="10.5" r="6.5" {...common} /><path d="M15.5 15.5L21 21" {...common} /></>),
+    program: (<><rect x="3" y="3" width="18" height="18" {...common} /><path d="M3 8h18M7 12h4M7 16h4M15 12h2M15 16h2" {...common} /></>),
+    servis: (<><rect x="4" y="5" width="16" height="11" {...common} /><path d="M2 20h20M10 8.5l4 4M14 8.5l-4 4" {...common} /></>),
+    guvenlik: (<><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z" {...common} /><path d="M8.5 12l2.5 2.5 4.5-5" {...common} /></>),
+    yedek: (<><path d="M7 17H6a4 4 0 0 1 0-8 6 6 0 0 1 11.6-1A4.5 4.5 0 0 1 17.5 17H17M12 21v-9M9 15l3-3 3 3" {...common} /></>),
+    sunucu: (<><rect x="3" y="3.5" width="18" height="7" {...common} /><rect x="3" y="13.5" width="18" height="7" {...common} /><path d="M7 7h.01M7 17h.01M13 7h4M13 17h4" {...common} /></>),
   };
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
       {paths[name]}
     </svg>
+  );
+}
+
+/*
+ * Web dışı hizmetlerin çizimleri: kutu ve çizgiden basit şemalar. Anlattıkları bilgi sayfa metninde de yazar,
+ * bu yüzden ekran okuyuculardan gizlidir.
+ */
+
+type IconName = Parameters<typeof Pictogram>[0]["name"];
+
+function Node({ icon, title, note, strong = false }: { icon: IconName; title: string; note?: string; strong?: boolean }) {
+  return (
+    <div className={`flex items-center gap-3 border-2 border-murekkep px-4 py-3 ${strong ? "bg-ikincil" : "bg-beyaz"}`}>
+      <Pictogram name={icon} className="h-7 w-7 shrink-0" />
+      <span className="min-w-0">
+        <span className="ui block leading-snug">{title}</span>
+        {note ? <span className="block text-sm leading-snug">{note}</span> : null}
+      </span>
+    </div>
+  );
+}
+
+function Connector() {
+  return <div className="mx-auto h-6 w-0.5 bg-murekkep" />;
+}
+
+function Sheet({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="border-2 border-murekkep bg-kagit p-4 text-murekkep sm:p-6" aria-hidden="true">
+      <p className="ui mb-4 text-sm text-soluk">{label}</p>
+      {children}
+    </div>
+  );
+}
+
+export function SecurityDiagram() {
+  return (
+    <Sheet label="Ağ koruması">
+      <Node icon="alan" title="İnternet" />
+      <Connector />
+      <Node icon="guvenlik" title="Zyxel USG FLEX güvenlik duvarı" note="Dışarıdan bağlantı VPN ile" strong />
+      <Connector />
+      <div className="grid gap-3 border-t-2 border-murekkep pt-3 sm:grid-cols-2">
+        <Node icon="servis" title="Bilgisayarlar" note="Acronis, EDR/XDR" />
+        <Node icon="sunucu" title="Sunucu" note="Acronis" />
+      </div>
+    </Sheet>
+  );
+}
+
+export function BackupDiagram() {
+  return (
+    <Sheet label="Yedeğin yolu">
+      <div className="grid grid-cols-2 gap-3">
+        <Node icon="sunucu" title="Veritabanı" note="Firebird, MSSQL, SQL" />
+        <Node icon="panel" title="Klasörler" note="Seçtikleriniz" />
+      </div>
+      <Connector />
+      <Node icon="yedek" title="KeepsyCloud" note="Bulut yedeği" strong />
+      <Connector />
+      <Node icon="guvenlik" title="Kurtarma anahtarı" note="Yedeği geri açmak için" />
+    </Sheet>
+  );
+}
+
+export function ServerDiagram() {
+  return (
+    <Sheet label="Sunucuya bağlantı">
+      <div className="grid grid-cols-3 gap-2 text-center text-sm">
+        {["Ofis", "Şube", "Ev"].map((x) => (
+          <div key={x} className="border-2 border-murekkep bg-beyaz px-2 py-3">
+            <Pictogram name="tasarim" className="mx-auto h-7 w-7" />
+            <span className="ui mt-1 block">{x}</span>
+          </div>
+        ))}
+      </div>
+      <Connector />
+      <Node icon="sunucu" title="Sunucu ya da sVPS" note="Program ve veritabanı" strong />
+    </Sheet>
+  );
+}
+
+/** Numaralı akış: AKINSOFT ve teknik servis sayfaları. */
+export function FlowList({ label, icon, steps }: { label: string; icon: IconName; steps: string[] }) {
+  return (
+    <Sheet label={label}>
+      <Pictogram name={icon} className="mb-4 h-14 w-14 text-emaye" />
+      <ol className="border-t-2 border-murekkep">
+        {steps.map((s, i) => (
+          <li key={s} className="flex items-baseline gap-4 border-b-2 border-murekkep bg-beyaz px-4 py-3">
+            <span className="display text-2xl text-emaye">{i + 1}</span>
+            <span className="ui">{s}</span>
+          </li>
+        ))}
+      </ol>
+    </Sheet>
+  );
+}
+
+/** 12 aylık bakım anlaşmasının koşulları. Gerçek bilgi taşır, bu yüzden ekran okuyuculara açıktır. */
+export function MaintenanceTerms() {
+  const rows: [string, string][] = [
+    ["Uzaktan destek", "Sınırsız, ücretsiz"],
+    ["Atölye işçiliği", "Ücretsiz"],
+    ["Yerinde ziyaret", "Ücretli"],
+    ["Parça", "Onayınızla, ücretli"],
+  ];
+  return (
+    <div className="levha bg-beyaz text-murekkep">
+      <p className="ui border-b-2 border-murekkep bg-ikincil px-5 py-3">12 aylık bakım anlaşması</p>
+      <dl>
+        {rows.map(([k, v]) => (
+          <div key={k} className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-cizgi px-5 py-4 last:border-b-0">
+            <dt>{k}</dt>
+            <dd className="ui text-emaye">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
 };
 
-const TONES = ["bg-emaye text-beyaz", "bg-tabela text-murekkep", "bg-gece text-beyaz", "bg-kagit text-emaye"];
+const TONES = ["bg-emaye text-beyaz", "bg-ikincil text-murekkep", "bg-gece text-beyaz", "bg-kagit text-emaye"];
 
 function Cover({ post, index, large = false }: { post: PostSummary; index: number; large?: boolean }) {
   return (

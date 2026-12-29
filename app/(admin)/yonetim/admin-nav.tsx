@@ -16,6 +16,7 @@ const GROUPS: { title: string; items: { href: string; label: string; badge?: key
       { href: "/yonetim/iptal", label: "İptal talepleri", badge: "cancellations" },
     ],
   },
+  { title: "Kaşif Finora", items: [{ href: "/yonetim/finora", label: "Lisanslar ve müşteriler" }] },
   {
     title: "İçerik",
     items: [

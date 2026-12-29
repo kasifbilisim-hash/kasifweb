@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { packageWaMessage } from "@/lib/contact";
-import { domainFeeLine, formatTL, type PackageInfo } from "@/lib/packages";
+import { DOMAIN_FEE_NOTE, type PackageInfo } from "@/lib/packages";
 import { ContactPair } from "./contact-buttons";
 
 export function SectionHead({ title, lead, light = false, id }: { title: string; lead?: string; light?: boolean; id?: string }) {
@@ -13,9 +13,9 @@ export function SectionHead({ title, lead, light = false, id }: { title: string;
 }
 
 /** Sayfa sonu çağrısı. */
-export function CtaBand({ title = "Sitenizi ve reklamınızı bu ay kuralım.", text = "Bizi arayın ya da WhatsApp'tan yazın, size uygun paketi birlikte seçelim.", children }: { title?: string; text?: string; children?: ReactNode }) {
+export function CtaBand({ title = "Neye ihtiyacınız olduğunu anlatın.", text = "Bizi arayın ya da WhatsApp'tan yazın; size uyan hizmeti ya da paketi birlikte belirleyelim.", children }: { title?: string; text?: string; children?: ReactNode }) {
   return (
-    <section className="bg-tabela">
+    <section className="bg-ikincil">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-14">
         <div className="max-w-2xl">
           <h2 className="display text-3xl text-murekkep sm:text-4xl">{title}</h2>
@@ -38,23 +38,12 @@ export function PackageGrid({ packages }: { packages: PackageInfo[] }) {
   return (
     <div className={`grid gap-8 ${cols}`}>
       {packages.map((pkg) => {
-        const open = pkg.monthlyPriceKurus !== null;
         return (
-          <article key={pkg.id} className={`flex flex-col p-8 md:p-10 ${pkg.featured ? "levha bg-tabela" : "border-2 border-murekkep bg-beyaz"}`}>
+          <article key={pkg.id} className={`flex flex-col p-8 md:p-10 ${pkg.featured ? "levha bg-ikincil" : "border-2 border-murekkep bg-beyaz"}`}>
             {pkg.featured ? <p className="ui mb-3 text-sm">Öne çıkan</p> : null}
             <h3 className="ui text-2xl">{pkg.name}</h3>
-            {open ? (
-              <>
-                <p className="display mt-6 text-5xl">{formatTL(pkg.monthlyPriceKurus)}</p>
-                <p className="mt-1">{pkg.billingType === "one_time" ? "tek seferlik" : "aylık"}{pkg.includesAds ? ", reklam bütçesi hariç" : ""}</p>
-              </>
-            ) : (
-              <>
-                <p className="display mt-6 text-3xl">Fiyat yakında</p>
-                <p className="mt-1">{pkg.billingType === "one_time" ? "tek seferlik" : "aylık"}{pkg.includesAds ? ", reklam bütçesi hariç" : ""}</p>
-              </>
-            )}
-            {domainFeeLine(pkg) ? <p className="ui mt-2 text-[0.95rem]">{domainFeeLine(pkg)}</p> : null}
+            <p className="mt-3">{pkg.billingType === "one_time" ? "Tek seferlik paket" : "Aylık abonelik"}{pkg.includesAds ? ", reklam bütçesi hariç" : ""}</p>
+            {pkg.domainFeeExtra ? <p className="mt-1">{DOMAIN_FEE_NOTE}</p> : null}
             {pkg.summary ? <p className="mt-6">{pkg.summary}</p> : null}
             {pkg.features.length > 0 ? (
               <ul className="mt-6 space-y-2.5 border-t-2 border-murekkep pt-6">

@@ -19,7 +19,7 @@ export function Kepenk() {
 
       {/* Kepenğin üstündeki yazı: dükkân tabelası */}
       <div className="absolute inset-0 grid place-items-center">
-        <div className="flex flex-col items-center gap-5 border-4 border-tabela bg-gece px-10 py-8 text-center shadow-[8px_8px_0_#0a2319] sm:px-12 sm:py-8">
+        <div className="flex flex-col items-center gap-5 border-4 border-tabela bg-gece px-10 py-8 text-center shadow-[8px_8px_0_var(--gece)] sm:px-12 sm:py-8">
           <LogoMark height={84} color="sari" priority />
           <LogoWord height={64} color="beyaz" priority />
         </div>

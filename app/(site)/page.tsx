@@ -4,10 +4,11 @@ import { ContactPair } from "@/components/contact-buttons";
 import { HeroSlider } from "@/components/hero-slider";
 import { CtaBand, PackageGrid, SectionHead } from "@/components/sections";
 import { Faq, faqItems } from "@/components/faq";
-import { AdsMock, PanelMock, Pictogram, SiteMock } from "@/components/visuals";
+import { BackupDiagram, PanelMock, Pictogram, SiteMock } from "@/components/visuals";
 import { formatPostDate, getPublishedPosts } from "@/lib/blog";
 import { packageWaMessage } from "@/lib/contact";
-import { domainFeeLine, formatTL, getPackages } from "@/lib/packages";
+import { DOMAIN_FEE_NOTE, getPackages } from "@/lib/packages";
+import { servicesContent } from "@/lib/services-content";
 
 const steps = [
   { title: "Paketi seçin, abone olun", text: "Firma bilgilerinizi girer, sözleşmeleri onaylar ve kartınızla aboneliği başlatırsınız." },
@@ -27,17 +28,15 @@ export default async function Home() {
   const [packages, posts] = await Promise.all([getPackages(), getPublishedPosts(3)]);
 
   const variants = ["mobilya", "hukuk", "klinik"] as const;
-  const priceLine = (p: (typeof packages)[number]) =>
-    p.monthlyPriceKurus === null ? "Fiyat yakında" : p.billingType === "one_time" ? `${formatTL(p.monthlyPriceKurus)} tek seferlik` : `${formatTL(p.monthlyPriceKurus)} / ay`;
 
   const slideLabels = ["Kaşif Yazılım", ...packages.map((p) => p.name)];
   const slides = [
     <div key="marka" className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-12 pt-14 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
       <div>
-        <p className="ui inline-block bg-tabela px-3 py-1 text-sm text-murekkep">Kurumsal web sitesi + Google Ads</p>
-        <h1 className="display giris mt-6 text-[2.4rem] sm:text-6xl">Sitenizi kurar, reklamınızı yönetiriz. Size uygun paketle.</h1>
+        <p className="ui inline-block bg-tabela px-3 py-1 text-sm text-murekkep">Gaziantep: web, yazılım ve bilgi işlem</p>
+        <h1 className="display giris mt-6 text-[2.4rem] sm:text-6xl">Siteniz, programınız, bilgisayarınız: tek firmadan.</h1>
         <p className="mt-7 max-w-xl text-xl text-beyaz/85">
-          Firmanıza özel tasarlanmış web sitesi, Google Ads yönetimi ve sonrasında bakım. Aylık abonelik ya da tek seferlik ödeme: ihtiyacınıza göre paketi siz seçersiniz.
+          Web sitesi paketlerinin yanında AKINSOFT çözümleri, bilgisayar servisi, siber güvenlik, bulut yedekleme ve sunucu işlerinizi yapıyoruz.
         </p>
         <div className="mt-9">
           <ContactPair surface="dark" />
@@ -47,7 +46,7 @@ export default async function Home() {
           </p>
         </div>
         <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-2 text-beyaz/85">
-          {["Açık fiyat, saklı koşul yok", "Alan adı sizde kalır", "Reklam bütçesi size ait"].map((t) => (
+          {["Koşullar baştan yazılı", "Alan adı sizde kalır", "Reklam bütçesi size ait"].map((t) => (
             <li key={t} className="flex items-center gap-2">
               <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4 text-tabela"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" strokeWidth="2.6" /></svg>
               {t}
@@ -55,7 +54,7 @@ export default async function Home() {
           ))}
         </ul>
       </div>
-      <HeroScene variant="mobilya" ads tilt={-1.5} />
+      <HeroScene variant="mobilya" tilt={-1.5} />
     </div>,
     ...packages.map((p, i) => (
       <div key={p.id} className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-12 pt-14 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
@@ -63,8 +62,7 @@ export default async function Home() {
           <p className="ui inline-block bg-tabela px-3 py-1 text-sm text-murekkep">{p.billingType === "one_time" ? "Tek seferlik paket" : "Aylık abonelik"}</p>
           <h2 className="display mt-6 text-[2.2rem] sm:text-5xl">{p.name}</h2>
           {p.summary ? <p className="mt-6 max-w-xl text-xl text-beyaz/85">{p.summary}</p> : null}
-          <p className="display mt-7 text-3xl text-tabela sm:text-4xl">{priceLine(p)}</p>
-          {domainFeeLine(p) ? <p className="mt-1 text-beyaz/85">{domainFeeLine(p)}</p> : null}
+          {p.domainFeeExtra ? <p className="mt-6 text-beyaz/85">{DOMAIN_FEE_NOTE}</p> : null}
           {p.includesAds ? <p className="mt-1 text-beyaz/70">Reklam bütçesi dahil değildir, size aittir.</p> : null}
           {p.features.length > 0 ? (
             <ul className="mt-6 space-y-2 text-beyaz/90">
@@ -110,7 +108,7 @@ export default async function Home() {
 
       {/* 3. Hizmetler: görselle birlikte */}
       <section className="mx-auto max-w-6xl space-y-20 px-5 py-20 md:py-28">
-        <SectionHead title="Ne yapıyoruz" lead="Üç iş: siteyi kurmak, reklamı yönetmek, sonrasını üstlenmek." />
+        <SectionHead title="Web sitesi" lead="Siteyi kurmak ve sonrasını üstlenmek." />
 
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div>
@@ -118,18 +116,9 @@ export default async function Home() {
             <h3 className="display mt-2 text-3xl text-emaye">Hazır şablon değil, firmanıza özel</h3>
             <p className="mt-4 text-lg">Sektörünüzü ve müşterinizi dinleyip siteyi sıfırdan tasarlarız. Mobil uyumlu, hızlı ve arama motorlarının anlayacağı biçimde yayına alırız.</p>
             <Link href="/hizmetler/kurumsal-web-sitesi" className="ui mt-6 inline-block border-b-2 border-murekkep pb-0.5 hover:border-emaye hover:text-emaye">Kurumsal web sitesi hizmeti</Link>
+            <p className="mt-4 text-soluk">Ayrıca: <Link href="/hizmetler/google-ads-yonetimi" className="underline underline-offset-4">Google Ads yönetimi</Link></p>
           </div>
           <SiteMock variant="hukuk" />
-        </div>
-
-        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
-          <div className="order-2 lg:order-1"><AdsMock /></div>
-          <div className="order-1 lg:order-2">
-            <p className="ui text-sm text-soluk">Google Ads</p>
-            <h3 className="display mt-2 text-3xl text-emaye">Hesap sizin, bütçe sizin, yönetim bizim</h3>
-            <p className="mt-4 text-lg">Reklam hesabını kurar, anahtar kelimeleri ve reklam metinlerini hazırlar, telefon ve form dönüşümlerini ölçer, düzenli olarak iyileştiririz.</p>
-            <Link href="/hizmetler/google-ads-yonetimi" className="ui mt-6 inline-block border-b-2 border-murekkep pb-0.5 hover:border-emaye hover:text-emaye">Google Ads yönetimi</Link>
-          </div>
         </div>
 
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
@@ -143,10 +132,37 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* Diğer hizmetler: program, servis, güvenlik ve altyapı */}
+      <section className="border-t border-cizgi bg-kagit">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:py-24 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <SectionHead title="Ofisteki bilgi işlem de bizde" lead="AKINSOFT bayiliği, teknik servis, güvenlik, yedekleme ve sunucu." />
+            <ul className="mt-10 border-t-2 border-murekkep">
+              {servicesContent.filter((s) => s.group !== "web").map((s) => (
+                <li key={s.slug} className="border-b border-cizgi">
+                  <Link href={`/hizmetler/${s.slug}`} className="group flex gap-5 py-5">
+                    <span className="text-emaye"><Pictogram name={s.pictogram} className="h-8 w-8 shrink-0" /></span>
+                    <span>
+                      <span className="ui block text-xl group-hover:underline group-hover:underline-offset-4">{s.title}</span>
+                      <span className="mt-1 block text-soluk">{s.short}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="self-center">
+            <BackupDiagram />
+            <p className="mt-4 text-lg">Yedeğiniz aynı bilgisayarda duruyorsa, o bilgisayarla birlikte gidebilir.</p>
+            <Link href="/hizmetler/bulut-yedekleme" className="ui mt-4 inline-block border-b-2 border-murekkep pb-0.5 hover:border-emaye hover:text-emaye">KeepsyCloud bulut yedekleme</Link>
+          </div>
+        </div>
+      </section>
+
       {/* 4. Süreç */}
       <section className="on-gece bg-gece text-beyaz">
         <div className="mx-auto max-w-6xl px-5 py-20 md:py-24">
-          <SectionHead light title="Dört adımda yayında" lead="Siz yalnızca bilgilerinizi ve onayınızı verirsiniz." />
+          <SectionHead light title="Web paketinde dört adımda yayında" lead="Siz yalnızca bilgilerinizi ve onayınızı verirsiniz." />
           <ol className="mt-12 grid gap-px bg-beyaz/20 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
               <li key={s.title} className="bg-gece p-7">
@@ -177,7 +193,7 @@ export default async function Home() {
       {/* 6. Paketler */}
       <section className="border-y border-cizgi bg-kagit">
         <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-          <SectionHead title="Paketler ve fiyatlar" lead="Abonelik paketlerinde fiyat aylıktır ve taahhüt 12 aydır; tek seferlik paketlerde bir kez ödersiniz. Reklam bütçesi fiyata dahil değildir." />
+          <SectionHead title="Paketler" lead="Abonelik paketlerinde ödeme aylıktır ve taahhüt 12 aydır; tek seferlik paketlerde bir kez ödersiniz. Fiyat için arayın ya da WhatsApp'tan yazın." />
           <div className="mt-12"><PackageGrid packages={packages} /></div>
           <p className="mt-8 max-w-3xl text-soluk">Bedel her ay kartınızdan iyzico aracılığıyla otomatik çekilir. 12 ay içinde memnun kalmazsanız panelden iptal talebi açabilirsiniz; talep ekibimizce değerlendirilir. <Link href="/yasal/iptal-iade" className="underline underline-offset-4">İptal ve iade koşulları</Link></p>
         </div>

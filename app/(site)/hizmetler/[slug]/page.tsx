@@ -6,9 +6,9 @@ import { ContactPair } from "@/components/contact-buttons";
 import { Faq, faqJsonLd } from "@/components/faq";
 import { PageHead } from "@/components/page-head";
 import { CtaBand, SectionHead } from "@/components/sections";
-import { AdsMock, PanelMock, Pictogram, SiteMock } from "@/components/visuals";
+import { AdsMock, BackupDiagram, FlowList, MaintenanceTerms, PanelMock, Pictogram, SecurityDiagram, ServerDiagram, SiteMock } from "@/components/visuals";
 import { jsonLdString } from "@/lib/jsonld";
-import { getService, servicesContent } from "@/lib/services-content";
+import { getService, type Service as ServiceContent, servicesContent } from "@/lib/services-content";
 
 export function generateStaticParams() {
   return servicesContent.map((s) => ({ slug: s.slug }));
@@ -21,11 +21,30 @@ export async function generateMetadata({ params }: PageProps<"/hizmetler/[slug]"
   return { title: s.title, description: s.seoDescription, alternates: { canonical: `/hizmetler/${s.slug}` } };
 }
 
-function Visual({ slug }: { slug: string }) {
-  if (slug === "google-ads-yonetimi") return <AdsMock />;
-  if (slug === "bakim-ve-destek") return <PanelMock />;
-  if (slug === "arama-motoru-uyumu") return <SiteMock variant="klinik" />;
-  return <SiteMock variant="mobilya" />;
+const WEB_CAPTION = "Örnek görünüm. Gerçek tasarım firmanıza göre hazırlanır.";
+const DIAGRAM_CAPTION = "Temsili şema. Kurulum ihtiyacınıza göre değişir.";
+
+function Visual({ visual }: { visual: ServiceContent["visual"] }) {
+  switch (visual) {
+    case "reklam":
+      return <><AdsMock /><p className="text-sm text-soluk">Örnek görünüm.</p></>;
+    case "arama":
+      return <><SiteMock variant="klinik" /><p className="text-sm text-soluk">{WEB_CAPTION}</p></>;
+    case "site":
+      return <><SiteMock variant="mobilya" /><p className="text-sm text-soluk">{WEB_CAPTION}</p></>;
+    case "bakim":
+      return <><MaintenanceTerms /><PanelMock /><p className="text-sm text-soluk">Web sitesi aboneleri için müşteri paneli (örnek görünüm).</p></>;
+    case "akinsoft":
+      return <FlowList label="Nasıl ilerliyoruz" icon="program" steps={["İhtiyaç görüşmesi", "Program ve lisans teklifi", "Kurulum", "Bakım ve yedek"]} />;
+    case "servis":
+      return <FlowList label="Cihaz geldiğinde" icon="servis" steps={["Arızayı dinleriz", "Tespit ederiz", "Size bildiririz", "Onarır, teslim ederiz"]} />;
+    case "guvenlik":
+      return <><SecurityDiagram /><p className="text-sm text-soluk">{DIAGRAM_CAPTION}</p></>;
+    case "yedek":
+      return <><BackupDiagram /><p className="text-sm text-soluk">{DIAGRAM_CAPTION}</p></>;
+    case "sunucu":
+      return <><ServerDiagram /><p className="text-sm text-soluk">{DIAGRAM_CAPTION}</p></>;
+  }
 }
 
 async function Service({ params }: { params: PageProps<"/hizmetler/[slug]">["params"] }) {
@@ -55,8 +74,7 @@ async function Service({ params }: { params: PageProps<"/hizmetler/[slug]">["par
           </ul>
         </div>
         <div className="space-y-6 lg:pt-14">
-          <Visual slug={s.slug} />
-          <p className="text-sm text-soluk">Örnek görünüm. Gerçek tasarım firmanıza göre hazırlanır.</p>
+          <Visual visual={s.visual} />
         </div>
       </section>
 
@@ -92,12 +110,12 @@ async function Service({ params }: { params: PageProps<"/hizmetler/[slug]">["par
 
       <section className="mx-auto max-w-6xl px-5 pb-20">
         <h2 className="ui text-xl">Diğer hizmetler</h2>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+        <ul className="mt-5 grid border-t-2 border-murekkep sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
           {others.map((o) => (
-            <li key={o.slug}>
-              <Link href={`/hizmetler/${o.slug}`} className="flex h-full items-start gap-4 border border-cizgi bg-beyaz p-5 hover:border-emaye">
-                <span className="text-emaye"><Pictogram name={o.pictogram} /></span>
-                <span><span className="ui block">{o.title}</span><span className="block text-sm text-soluk">{o.short}</span></span>
+            <li key={o.slug} className="border-b border-cizgi">
+              <Link href={`/hizmetler/${o.slug}`} className="flex h-full items-center gap-3 py-4 hover:text-emaye">
+                <span className="text-emaye"><Pictogram name={o.pictogram} className="h-6 w-6 shrink-0" /></span>
+                <span className="ui">{o.title}</span>
               </Link>
             </li>
           ))}

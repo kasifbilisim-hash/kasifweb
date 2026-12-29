@@ -2,7 +2,7 @@ import { DEFAULT_WA_MESSAGE, getContact } from "@/lib/contact";
 
 /*
  * Sitenin tek amacı: telefon araması ya da WhatsApp yönlendirmesi. Bütün çağrı düğmeleri buradan gelir.
- * surface: düğmenin durduğu zemin (light: açık, dark: koyu yeşil, yellow: sarı bant).
+ * surface: düğmenin durduğu zemin (light: açık, dark: koyu lacivert, yellow: renkli bant; ad eski sarı banttan kalma).
  */
 
 export function PhoneIcon({ className = "h-5 w-5" }: { className?: string }) {
@@ -37,10 +37,11 @@ const SIZE: Record<Size, string> = {
   md: "gap-2.5 px-5 py-3 text-base",
   sm: "gap-2 px-4 py-2.5 text-[0.95rem]",
 };
+// Ana düğme: --dugme (#11709F) üzerinde beyaz yazı, 5.5:1. Koyu ve açık bantta kenarlık ile ayrışır.
 const CALL: Record<Surface, string> = {
-  light: "bg-tabela text-murekkep hover:bg-murekkep hover:text-beyaz",
-  dark: "bg-tabela text-murekkep hover:bg-beyaz",
-  yellow: "bg-murekkep text-beyaz hover:bg-emaye",
+  light: "bg-dugme text-beyaz hover:bg-murekkep",
+  dark: "bg-dugme text-beyaz border-2 border-beyaz hover:bg-beyaz hover:text-dugme",
+  yellow: "bg-dugme text-beyaz border-2 border-murekkep hover:bg-murekkep",
 };
 const WA: Record<Surface, string> = {
   light: "bg-emaye text-beyaz hover:bg-murekkep",

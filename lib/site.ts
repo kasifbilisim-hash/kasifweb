@@ -1,8 +1,8 @@
 export const site = {
   name: "Kaşif Yazılım",
-  url: "https://kasifyazilim.com.tr",
+  url: "https://www.kasifyazilim.com.tr",
   description:
-    "Kurumsal web sitenizi ve Google reklamlarınızı abonelik ya da tek seferlik paketle kuruyor ve yönetiyoruz.",
+    "Gaziantep'te web sitesi ve Google Ads, AKINSOFT bayiliği, bilgisayar teknik servisi, siber güvenlik, bulut yedekleme ve sunucu hizmetleri.",
   email: "info@kasifbilisim.com.tr",
   phone: "+90 549 100 34 27",
   // WhatsApp için ayrı numara gerekirse buraya yazın; boşsa telefonla aynı numara kullanılır.
@@ -38,13 +38,38 @@ export const features = { blog: false } as const;
 
 export type NavItem = { href: string; label: string; description?: string };
 
-/** Ana menü. "Hizmetler" açılır menüyle gösterilir. */
-export const services: NavItem[] = [
-  { href: "/hizmetler/kurumsal-web-sitesi", label: "Kurumsal web sitesi", description: "Firmanıza özel tasarım, yayın ve bakım" },
-  { href: "/hizmetler/google-ads-yonetimi", label: "Google Ads yönetimi", description: "Kurulum, optimizasyon ve aylık raporlama" },
-  { href: "/hizmetler/bakim-ve-destek", label: "Bakım ve destek", description: "Güncelleme, yedekleme ve panelden destek" },
-  { href: "/hizmetler/arama-motoru-uyumu", label: "Arama motoru uyumu", description: "Google'da bulunabilir teknik altyapı" },
+/** Ana menü. "Hizmetler" açılır menüyle, buradaki başlıklar altında gösterilir. */
+export const serviceMenu: { title: string; items: NavItem[]; also?: NavItem }[] = [
+  {
+    title: "Web",
+    // Google Ads ana hizmet olarak öne çıkarılmaz; bağlantısı ikincil satırda durur.
+    also: { href: "/hizmetler/google-ads-yonetimi", label: "Google Ads yönetimi" },
+    items: [
+      { href: "/hizmetler/kurumsal-web-sitesi", label: "Kurumsal web sitesi", description: "Tasarım, yayın, bakım ve özel yazılım" },
+      { href: "/hizmetler/arama-motoru-uyumu", label: "Arama motoru uyumu", description: "Google'da bulunabilir teknik altyapı" },
+    ],
+  },
+  {
+    title: "Program ve destek",
+    items: [
+      { href: "/hizmetler/akinsoft-cozumleri", label: "AKINSOFT çözümleri", description: "Gaziantep bayisi: lisans ve kurulum" },
+      { href: "/finora", label: "Kaşif Finora", description: "Wolvox verisinden kâr, cari ve stok raporları" },
+      { href: "/hizmetler/bilgisayar-teknik-servis", label: "Bilgisayar ve teknik servis", description: "Arıza tespiti, onarım, kurulum" },
+      { href: "/hizmetler/bakim-ve-destek", label: "Bakım ve teknik destek", description: "12 aylık anlaşma ve site bakımı" },
+    ],
+  },
+  {
+    title: "Güvenlik ve altyapı",
+    items: [
+      { href: "/hizmetler/siber-guvenlik", label: "Siber güvenlik", description: "Acronis, EDR/XDR, güvenlik duvarı, VPN" },
+      { href: "/hizmetler/bulut-yedekleme", label: "Bulut yedekleme", description: "KeepsyCloud: veritabanı ve klasör yedeği" },
+      { href: "/hizmetler/sunucu-svps", label: "Sunucu ve sVPS", description: "Fiziksel ve sanal sunucu kurulumu" },
+    ],
+  },
 ];
+
+/** Hizmet bağlantılarının düz listesi (alt bilgi, site haritası). */
+export const services: NavItem[] = serviceMenu.flatMap((g) => (g.also ? [...g.items, g.also] : g.items));
 
 export const nav: NavItem[] = [
   { href: "/hizmetler", label: "Hizmetler" },

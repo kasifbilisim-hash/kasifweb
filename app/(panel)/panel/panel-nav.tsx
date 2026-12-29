@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/panel/proje", label: "Proje" },
   { href: "/panel/destek", label: "Destek" },
   { href: "/panel/odemeler", label: "Ödemeler" },
+  { href: "/panel/finora", label: "Finora lisansım" },
   { href: "/panel/firma", label: "Firma ve belgeler" },
 ];
 

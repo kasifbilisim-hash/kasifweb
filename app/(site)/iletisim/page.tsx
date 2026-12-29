@@ -24,7 +24,7 @@ export default function IletisimPage() {
       <section className="mx-auto max-w-6xl px-5 py-16">
         {c.tel ? (
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="flex flex-col border-2 border-murekkep bg-tabela p-8 md:p-10">
+            <div className="flex flex-col border-2 border-murekkep bg-ikincil p-8 md:p-10">
               <span className="text-murekkep"><PhoneIcon className="h-9 w-9" /></span>
               <h2 className="display mt-5 text-3xl text-murekkep">Hemen arayın</h2>
               <a href={c.tel} className="display mt-4 block text-3xl text-murekkep underline-offset-4 hover:underline sm:text-4xl">{c.phoneText}</a>

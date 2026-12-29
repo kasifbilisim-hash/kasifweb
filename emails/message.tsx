@@ -1,8 +1,8 @@
 import { Body, Button, Container, Head, Hr, Html, Preview, Section, Text } from "@react-email/components";
 
-// Tasarım dili siteyle aynı: duvar zemini, emaye yeşili başlık, tabela sarısı düğme. E-posta istemcileri
+// Tasarım dili siteyle aynı: duvar zemini, emaye mavisi başlık, ana düğme #11709F üzerinde beyaz yazı. E-posta istemcileri
 // için güvenli yazı tipi yığını kullanılır.
-const c = { duvar: "#e6e4df", emaye: "#12372a", tabela: "#f2b705", murekkep: "#1a1a18", soluk: "#55554f" };
+const c = { duvar: "#e3edf4", emaye: "#11638c", dugme: "#11709f", murekkep: "#243746", soluk: "#4d5f6d" };
 const font = "Arial, Helvetica, sans-serif";
 
 export type MessageProps = {
@@ -28,7 +28,7 @@ export function Message({ preview, heading, paragraphs, cta }: MessageProps) {
               <Text key={i} style={{ margin: "0 0 12px", fontSize: 16, lineHeight: "24px" }}>{p}</Text>
             ))}
             {cta ? (
-              <Button href={cta.url} style={{ backgroundColor: c.tabela, color: c.murekkep, fontWeight: 700, fontSize: 16, padding: "12px 24px", marginTop: 8, textDecoration: "none" }}>
+              <Button href={cta.url} style={{ backgroundColor: c.dugme, color: "#ffffff", fontWeight: 700, fontSize: 16, padding: "12px 24px", marginTop: 8, textDecoration: "none" }}>
                 {cta.label}
               </Button>
             ) : null}
