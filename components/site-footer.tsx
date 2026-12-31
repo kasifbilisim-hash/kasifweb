@@ -37,7 +37,6 @@ export function SiteFooter() {
       <div className="border-t border-beyaz/15">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 text-sm text-beyaz/70">
           <p>© {site.name}. Tüm hakları saklıdır.</p>
-          <p>Ödemeler iyzico güvencesiyle alınır, kart bilgileriniz bizde saklanmaz.</p>
         </div>
       </div>
     </footer>

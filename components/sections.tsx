@@ -42,7 +42,7 @@ export function PackageGrid({ packages }: { packages: PackageInfo[] }) {
           <article key={pkg.id} className={`flex flex-col p-8 md:p-10 ${pkg.featured ? "levha bg-ikincil" : "border-2 border-murekkep bg-beyaz"}`}>
             {pkg.featured ? <p className="ui mb-3 text-sm">Öne çıkan</p> : null}
             <h3 className="ui text-2xl">{pkg.name}</h3>
-            <p className="mt-3">{pkg.billingType === "one_time" ? "Tek seferlik paket" : "Aylık abonelik"}{pkg.includesAds ? ", reklam bütçesi hariç" : ""}</p>
+            <p className="mt-3">{pkg.billingType === "one_time" ? "Tek seferlik paket" : "12 aylık paket"}{pkg.includesAds ? ", reklam bütçesi hariç" : ""}</p>
             {pkg.domainFeeExtra ? <p className="mt-1">{DOMAIN_FEE_NOTE}</p> : null}
             {pkg.summary ? <p className="mt-6">{pkg.summary}</p> : null}
             {pkg.features.length > 0 ? (

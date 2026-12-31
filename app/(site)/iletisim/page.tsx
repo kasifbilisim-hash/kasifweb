@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "İletişim",
-  description: "Kaşif Yazılım'ı arayın ya da WhatsApp'tan yazın: paketler, fiyatlar ve sorularınız için doğrudan konuşalım.",
+  description: "Kaşif Yazılım'ı arayın ya da WhatsApp'tan yazın: paketler, sipariş ve sorularınız için doğrudan konuşalım.",
   alternates: { canonical: "/iletisim" },
 };
 
@@ -19,7 +19,7 @@ export default function IletisimPage() {
 
   return (
     <>
-      <PageHead title="Bizi arayın ya da WhatsApp'tan yazın" lead="Paketler, fiyatlar ve koşullar hakkında formla uğraşmadan, doğrudan konuşalım." />
+      <PageHead title="Bizi arayın ya da WhatsApp'tan yazın" lead="Paketler ve koşullar hakkında formla uğraşmadan, doğrudan konuşalım." />
 
       <section className="mx-auto max-w-6xl px-5 py-16">
         {c.tel ? (
@@ -28,7 +28,7 @@ export default function IletisimPage() {
               <span className="text-murekkep"><PhoneIcon className="h-9 w-9" /></span>
               <h2 className="display mt-5 text-3xl text-murekkep">Hemen arayın</h2>
               <a href={c.tel} className="display mt-4 block text-3xl text-murekkep underline-offset-4 hover:underline sm:text-4xl">{c.phoneText}</a>
-              <p className="mt-3 text-murekkep/85">Paket seçimi, fiyat ve kurulum süreci için bize doğrudan ulaşın.</p>
+              <p className="mt-3 text-murekkep/85">Paket seçimi, sipariş ve kurulum süreci için bize doğrudan ulaşın.</p>
               <div className="mt-auto pt-8">
                 <CallButton surface="yellow" showNumber={false} label="Şimdi ara" />
               </div>

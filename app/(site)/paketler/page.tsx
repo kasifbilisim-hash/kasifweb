@@ -7,13 +7,13 @@ import { getPackages } from "@/lib/packages";
 export const metadata: Metadata = {
   title: "Paketler",
   description:
-    "Kurumsal web sitesi ve Google Ads yönetimi paketleri. 12 ay taahhüt, aylık otomatik ödeme. Reklam bütçesi müşteriye aittir.",
+    "Kurumsal web sitesi ve Google Ads yönetimi paketleri. 12 ay taahhüt. Reklam bütçesi müşteriye aittir.",
   alternates: { canonical: "/paketler" },
 };
 
 const conditions: [string, React.ReactNode][] = [
-  ["Reklam bütçesi", "Google Ads harcaması size aittir ve kartınızdan doğrudan Google'a ödenir. Aboneliğimiz yalnızca hizmet bedelidir."],
-  ["Taahhüt", "12 ay. Hizmet bedeli her ay kartınızdan iyzico aracılığıyla otomatik çekilir ve taahhüt süresince artmaz."],
+  ["Reklam bütçesi", "Google Ads harcaması size aittir ve doğrudan Google'a ödenir. Paketimize dahil değildir."],
+  ["Taahhüt", "12 ay."],
   ["Memnuniyet iptali", "12 ay içinde memnun kalmazsanız panelinizden iptal talebi açarsınız. İptal anında olmaz: talep ekibimize ulaşır, yöneticimiz onaylarsa aboneliğiniz iptal edilir ve hizmetler sona erer."],
   ["Alan adı", "Sizin adınıza kayıtlı olur ve iptalde sizde kalır."],
   ["Taahhütname", "Abonelikten sonra firma bilgilerinizle hazırlanan taahhütnameyi imzalayıp yüklersiniz. Yöneticimiz onaylamadan tasarım aşamasına geçmeyiz."],
@@ -27,7 +27,7 @@ export default async function PaketlerPage() {
       <PageHead
         eyebrow="Paketler"
         title="Paketler ve koşullar"
-        lead="Abonelik paketlerinde ödeme aylıktır ve taahhüt 12 aydır; tek seferlik paketlerde bir kez ödersiniz. Fiyat için arayın ya da WhatsApp'tan yazın."
+        lead="Abonelik paketlerinde taahhüt 12 aydır. Bilgi ve sipariş için WhatsApp'tan yazın."
       />
       <section className="mx-auto max-w-6xl px-5 py-16">
         <PackageGrid packages={packages} />

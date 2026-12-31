@@ -32,7 +32,7 @@ export function FloatingContact() {
 
         {/* Tablet ve masaüstü */}
         <div className="mx-auto hidden max-w-6xl items-center justify-between gap-6 px-5 py-2.5 md:flex">
-          <p className="ui text-[0.95rem]">Paketler ve fiyat için bizi arayın ya da WhatsApp&apos;tan yazın.</p>
+          <p className="ui text-[0.95rem]">Bilgi ve sipariş için WhatsApp&apos;tan yazın ya da bizi arayın.</p>
           <div className="flex items-center gap-3">
             <CallButton surface="light" size="sm" showNumber />
             <WhatsAppButton surface="light" size="sm" label="WhatsApp" />

@@ -4,7 +4,7 @@ export const site = {
   description:
     "Gaziantep'te web sitesi ve Google Ads, AKINSOFT bayiliği, bilgisayar teknik servisi, siber güvenlik, bulut yedekleme ve sunucu hizmetleri.",
   email: "info@kasifbilisim.com.tr",
-  phone: "+90 549 100 34 27",
+  phone: "+90 541 323 89 06",
   // WhatsApp için ayrı numara gerekirse buraya yazın; boşsa telefonla aynı numara kullanılır.
   whatsapp: "",
   address: "ŞAHİNTEPE MAH. 133383 NOLU CAD. UĞUR ÇARŞI A BLOK NO: 6 A/D ŞAHİNBEY/GAZİANTEP",
@@ -22,7 +22,7 @@ export const company = {
   taxNumber: "", // şahıs işletmesi: T.C. kimlik no kesinlikle yayımlanmaz,
   address: "ŞAHİNTEPE MAH. 133383 NOLU CAD. UĞUR ÇARŞI A BLOK NO: 6 A/D ŞAHİNBEY/GAZİANTEP",
   kep: "",
-  phone: "+90 549 100 34 27",
+  phone: "+90 541 323 89 06",
   email: "info@kasifbilisim.com.tr",
   website: "kasifyazilim.com.tr",
 } as const;

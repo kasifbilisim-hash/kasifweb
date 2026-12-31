@@ -52,11 +52,10 @@ export const servicesContent: Service[] = [
     forWho: [
       "Henüz sitesi olmayan, ilk kurumsal sitesini yaptıracak firmalar",
       "Eski ve mobilde bozuk sitesini yenilemek isteyenler",
-      "Bir kerelik büyük bütçe yerine aylık, öngörülebilir ödeme isteyenler",
       "Site bakımıyla uğraşmak istemeyenler",
     ],
     notIncluded: [
-      "Paket kapsamını aşan işler (ör. çok sayıda ek sayfa ya da özel yazılım) paket fiyatına dahil değildir; ayrıca teklif edilir, onayınız olmadan yapılmaz.",
+      "Paket kapsamını aşan işler (ör. çok sayıda ek sayfa ya da özel yazılım) pakete dahil değildir; ayrıca teklif edilir, onayınız olmadan yapılmaz.",
       "Ürün satışı yapılan e-ticaret altyapısı bu hizmetin kapsamında değildir.",
     ],
     faq: [
@@ -95,11 +94,11 @@ export const servicesContent: Service[] = [
       "Reklam bütçesini kendi kontrolünde tutmak isteyenler",
     ],
     notIncluded: [
-      "Reklam bütçesi hizmet bedeline dahil değildir. Siz belirlersiniz ve kartınızdan doğrudan Google'a ödersiniz.",
+      "Reklam bütçesi pakete dahil değildir. Siz belirlersiniz ve doğrudan Google'a ödersiniz.",
       "Belirli sayıda tıklama, arama ya da satış garantisi verilmez; sonuç sektöre, rekabete ve bütçeye göre değişir.",
     ],
     faq: [
-      { q: "Reklam bütçesini kim öder?", a: "Siz. Google, harcamayı doğrudan sizin kartınızdan çeker. Bize ödediğiniz aylık bedel yalnızca hizmet bedelidir." },
+      { q: "Reklam bütçesini kim öder?", a: "Siz. Google, harcamayı doğrudan sizin kartınızdan çeker. Reklam bütçesi pakete dahil değildir." },
       { q: "Hesap kimde olur?", a: "Sizde. Hesabın sahibi sizsiniz; biz yalnızca yönetim erişimiyle çalışırız. Abonelik biterse erişimi kaldırırız, hesabınız ve geçmişi sizde kalır." },
       { q: "Ne kadar bütçeyle başlamalıyım?", a: "Sektörünüze ve bölgenize bağlı. Başlangıç formunda hedef aylık bütçenizi yazarsınız; gerçekçi olup olmadığını sizinle konuşuruz." },
       { q: "Sonuç garantisi veriyor musunuz?", a: "Hayır. Kimsenin dürüstçe verebileceği bir garanti değil. Ölçülebilir bir kurulum yapar, düzenli iyileştirir ve ne olduğunu şeffaf biçimde anlatırız." },
@@ -197,7 +196,7 @@ export const servicesContent: Service[] = [
       "Arızalı diskten verinin kurtarılacağı garanti edilemez.",
     ],
     faq: [
-      { q: "Ücreti nasıl öğrenirim?", a: "Arızayı telefonda ya da WhatsApp'tan anlatın; neye bakılması gerektiğini ve ücretlendirmeyi konuşalım." },
+      { q: "Nasıl servis alırım?", a: "Arızayı telefonda ya da WhatsApp'tan anlatın; neye bakılması gerektiğini konuşalım." },
       { q: "Bakım anlaşmam yoksa da gelebilir miyim?", a: "Evet. Anlaşma, düzenli destek isteyenler içindir; tek seferlik servis için de arayabilirsiniz." },
     ],
     seoDescription: "Gaziantep Şahinbey'de bilgisayar teknik servisi: arıza tespiti, onarım, parça değişimi ve kurulum.",
@@ -216,7 +215,7 @@ export const servicesContent: Service[] = [
       { title: "Atölye işçiliği", text: "Anlaşma kapsamında atölyemizde yapılan onarımda işçilik ücreti alınmaz." },
       { title: "Parça", text: "Gereken parça ayrıca ücretlendirilir; önce size bildirir, onayınızı alırız." },
       { title: "Web sitesi bakımı", text: "Abonelik süresince altyapı ve yazılım güncellemeleri, güvenlik önlemleri, yedekleme ve metin, görsel, telefon numarası gibi değişiklikler bizdedir." },
-      { title: "Müşteri paneli", text: "Web sitesi aboneleri taleplerini panelden açar, yazışmayı ve dosyaları orada tutar, ödemelerini ve faturalarını görür." },
+      { title: "Müşteri paneli", text: "Web sitesi aboneleri taleplerini panelden açar, yazışmayı ve dosyaları orada tutar, faturalarını görür." },
     ],
     deliverables: [
       "Bakım anlaşmasında: kapsamdaki sistemler için sınırsız, ücretsiz uzaktan destek",

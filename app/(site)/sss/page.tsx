@@ -7,13 +7,13 @@ import { jsonLdString } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Sık sorulan sorular",
-  description: "Abonelik, taahhüt, iptal, reklam bütçesi, alan adı ve ödeme hakkında sık sorulan sorular.",
+  description: "Abonelik, taahhüt, iptal, reklam bütçesi, alan adı ve satın alma hakkında sık sorulan sorular.",
   alternates: { canonical: "/sss" },
 };
 
 const groups: { title: string; items: FaqItem[] }[] = [
-  { title: "Abonelik ve ödeme", items: [faqItems[1], faqItems[6], { q: "Ödeme başarısız olursa ne olur?", a: "iyzico çekimi yeniden dener, size e-posta göndeririz ve panelde uyarı görürsünüz. Kartınızı panelden güncelleyebilirsiniz. Ödeme uzun süre alınamazsa hizmet, bildirim yapılarak askıya alınabilir." }, { q: "Faturamı nereden alırım?", a: "Ödeme sonrası fatura hazırlanır ve panelinizdeki Ödemeler sayfasından indirirsiniz." }] },
-  { title: "İptal ve cayma", items: [faqItems[2], { q: "İptal talebi açınca abonelik hemen biter mi?", a: "Hayır. Talep ekibimize iletilir ve değerlendirilir. Onaylanırsa abonelik iptal edilir; karar verilene kadar hizmet ve aylık çekim sürer." }, { q: "İptal edersem alan adım ne olur?", a: "Sizde kalır. Alan adı sizin adınıza kayıtlıdır." }] },
+  { title: "Satın alma ve abonelik", items: [faqItems[6], faqItems[1], { q: "Faturamı nereden alırım?", a: "Mevcut müşterilerimiz faturalarını paneldeki Ödemeler sayfasından indirir." }] },
+  { title: "İptal ve cayma", items: [faqItems[2], { q: "İptal talebi açınca abonelik hemen biter mi?", a: "Hayır. Talep ekibimize iletilir ve değerlendirilir. Onaylanırsa abonelik iptal edilir; karar verilene kadar hizmet sürer." }, { q: "İptal edersem alan adım ne olur?", a: "Sizde kalır. Alan adı sizin adınıza kayıtlıdır." }] },
   { title: "Reklam", items: [faqItems[0], { q: "Google Ads hesabı kimin adına olur?", a: "Sizin adınıza. Biz yönetim erişimiyle çalışırız; abonelik biterse erişimi kaldırırız, hesabınız ve geçmişi sizde kalır." }, { q: "Reklamlardan sonuç garantisi var mı?", a: "Hayır. Belirli sayıda tıklama, arama ya da satış garantisi vermiyoruz; sonuç sektöre, rekabete ve bütçeye göre değişir." }] },
   { title: "Site ve süreç", items: [faqItems[4], faqItems[5], faqItems[7], faqItems[3]] },
 ];

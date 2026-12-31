@@ -30,7 +30,7 @@ const does = [
 const steps = [
   { title: "Kurun", text: "Kurulum dosyasını AKINSOFT veritabanınıza erişen bir Windows bilgisayarda çalıştırın. İlk açılışta yönetici hesabını siz oluşturursunuz." },
   { title: "Bağlayın", text: "Veritabanı bilgilerinizi girin. Firebird ve SQL Server desteklenir. Bağlantı parolası Windows'un kasasında saklanır." },
-  { title: "30 gün deneyin", text: "Bütün modüller açıktır, kart bilgisi istenmez." },
+  { title: "30 gün deneyin", text: "Bütün modüller açıktır." },
   { title: "Lisansınızı alın", text: "Programdaki cihaz kodunu bize iletin, 12 aylık lisans anahtarınızı gönderelim." },
 ];
 
@@ -107,7 +107,7 @@ export default function FinoraPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-6">Fiyat için arayın ya da WhatsApp&apos;tan yazın; kullanıcı ve şube sayınıza göre teklif verelim.</p>
+        <p className="mt-6">Bilgi ve sipariş için WhatsApp&apos;tan yazın; kullanıcı ve şube sayınıza göre teklif verelim.</p>
       </section>
 
       <section id="indir" className="on-gece bg-gece text-beyaz">

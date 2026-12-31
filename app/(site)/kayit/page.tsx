@@ -9,7 +9,7 @@ export default function KayitPage() {
   return (
     <AuthShell
       title="Hesap oluştur"
-      lead="Abonelik başlatmak için önce hesabınızı açın. Firma bilgilerini sonraki adımda girersiniz."
+      lead="Müşteri panelini kullanmak için hesabınızı açın. Paket satın almak için WhatsApp'tan yazın."
     >
       <Suspense>
         <RegisterForm />

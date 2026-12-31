@@ -35,7 +35,7 @@ export async function getPackages(): Promise<PackageInfo[]> {
   }));
 }
 
-export const DOMAIN_FEE_NOTE = "Alan adı ücreti ayrıdır, kayıttan önce bildirilir.";
+export const DOMAIN_FEE_NOTE = "Alan adı pakete dahil değildir, kayıttan önce bilgi verilir.";
 
 export function formatTL(kurus: number | null): string {
   if (kurus === null) return "[İÇERİK: fiyat]";

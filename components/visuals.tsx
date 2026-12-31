@@ -67,7 +67,7 @@ export function AdsMock() {
       <div className="mt-3 border border-cizgi p-3">
         <p className="text-xs"><strong>Reklam</strong> · meseatolye.example</p>
         <p className="mt-1 text-lg leading-snug text-[#1a0dab]">Ofis Masası ve Sandalye | Yerinde Ölçü</p>
-        <p className="text-sm text-soluk">El işçiliği, ölçüye özel üretim. Keşif ve fiyat için hemen arayın.</p>
+        <p className="text-sm text-soluk">El işçiliği, ölçüye özel üretim. Keşif için hemen arayın.</p>
         <div className="mt-2 flex flex-wrap gap-2 text-xs">
           <span className="border border-cizgi px-2 py-0.5">Ara</span>
           <span className="border border-cizgi px-2 py-0.5">Yol tarifi</span>

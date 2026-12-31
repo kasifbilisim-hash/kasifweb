@@ -12,10 +12,10 @@ test("telefon: farklı yazımlar aynı uluslararası numaraya çevrilir", () => 
 
 test("bağlantılar: sitedeki numaradan tel: ve wa.me üretilir, mesaj kodlanır", () => {
   const c = getContact();
-  assert.equal(c.tel, "tel:+905491003427");
-  assert.equal(c.wa(), "https://wa.me/905491003427");
+  assert.equal(c.tel, "tel:+905413238906");
+  assert.equal(c.wa(), "https://wa.me/905413238906");
   const url = c.wa(packageWaMessage('Kurumsal Web Sitesi + "Ads"'))!;
-  assert.ok(url.startsWith("https://wa.me/905491003427?text="));
+  assert.ok(url.startsWith("https://wa.me/905413238906?text="));
   assert.equal(decodeURIComponent(url.split("?text=")[1]), 'Merhaba, "Kurumsal Web Sitesi + "Ads"" hakkında bilgi almak istiyorum.');
   assert.ok(!url.includes(" ") && !url.includes('"'), "boşluk ve tırnak kodlanmış olmalı");
 });

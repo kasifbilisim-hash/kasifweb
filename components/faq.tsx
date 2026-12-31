@@ -3,15 +3,15 @@ export type FaqItem = { q: string; a: string };
 export const faqItems: FaqItem[] = [
   {
     q: "Reklam bütçesini kim öder?",
-    a: "Siz ödersiniz. Google Ads harcaması sizin kartınızdan doğrudan Google'a çekilir. Bizim aboneliğimiz yalnızca hizmet bedelidir; reklam bütçesi buna dahil değildir. Aylık bütçeyi siz belirlersiniz.",
+    a: "Siz ödersiniz. Google Ads harcaması sizin kartınızdan doğrudan Google'a çekilir. Reklam bütçesi paketimize dahil değildir. Aylık bütçeyi siz belirlersiniz.",
   },
   {
     q: "Taahhüt ne demek?",
-    a: "Abonelik 12 aylıktır. Her ay hizmet bedeli kartınızdan otomatik çekilir. Bedel iyzico üzerinden alınır, kart bilgilerinizi biz görmeyiz. Taahhüt süresince aylık bedel artmaz.",
+    a: "Abonelik paketlerinde taahhüt 12 aydır.",
   },
   {
     q: "12 ay dolmadan memnun kalmazsam?",
-    a: "12 ay içinde panelinizden iptal talebi açabilirsiniz. Talep anında işleme girmez; ekibimize ulaşır, yöneticimiz onaylarsa iyzico aboneliğiniz iptal edilir ve hizmetlerimiz sona erer. Tüketici iseniz 14 günlük yasal cayma hakkınız ayrıca saklıdır.",
+    a: "12 ay içinde panelinizden iptal talebi açabilirsiniz. Talep anında işleme girmez; ekibimize ulaşır, yöneticimiz onaylarsa aboneliğiniz iptal edilir ve hizmetlerimiz sona erer. Tüketici iseniz 14 günlük yasal cayma hakkınız ayrıca saklıdır.",
   },
   {
     q: "Alan adı kimde kalır?",
@@ -26,8 +26,8 @@ export const faqItems: FaqItem[] = [
     a: "Genellikle 10 ila 15 iş günü; içerikleriniz eksiksiz ulaştıktan sonra başlar. Süre, bilgi ve içeriklerinizi ne kadar çabuk ilettiğinize ve önizlemeyi ne zaman onayladığınıza da bağlıdır.",
   },
   {
-    q: "Kart bilgilerimi görüyor musunuz?",
-    a: "Hayır. Kart bilgileri yalnızca ödeme kuruluşu iyzico'nun güvenli formuna girilir. Biz yalnızca ödemenin sonucunu görürüz.",
+    q: "Nasıl satın alırım?",
+    a: "WhatsApp'tan yazın. Paketi ve koşulları orada konuşup anlaşırız.",
   },
   {
     q: "Sonradan değişiklik isteyebilir miyim?",

@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 
 const steps = [
   {
-    title: "Paketi seçin ve abone olun",
+    title: "WhatsApp'tan yazın",
     who: "Siz",
-    text: "Paketler sayfasından size uygun paketi seçersiniz. Firma bilgilerinizi (unvan, vergi bilgileri, adres, yetkili) girer, mesafeli satış sözleşmesini, ön bilgilendirme formunu ve KVKK metnini onaylar, kartınızla aboneliği başlatırsınız. Kart bilgileri iyzico'nun güvenli formuna girilir.",
-    result: "Aboneliğiniz başlar, panele erişirsiniz.",
+    text: "Paketler sayfasından size uygun paketi seçip WhatsApp'tan bize yazarsınız. Paketi ve koşulları orada konuşup anlaşırız.",
+    result: "Paket ve koşullar netleşir.",
   },
   {
     title: "Taahhütnameyi imzalayın, formu doldurun",
@@ -43,9 +43,9 @@ const steps = [
     result: "Siteniz yayında. Bakım ve destek abonelik boyunca bizde.",
   },
   {
-    title: "Sonrası: bakım, destek ve ödeme",
+    title: "Sonrası: bakım ve destek",
     who: "Biz",
-    text: "Değişiklik ve sorularınız için panelden talep açarsınız. Aylık ödemeleriniz otomatik çekilir, faturalarınızı panelden indirirsiniz. Kartınızı panelden güncelleyebilirsiniz.",
+    text: "Değişiklik ve sorularınız için panelden talep açarsınız, faturalarınızı panelden indirirsiniz.",
     result: "Her şey tek panelde.",
   },
 ];

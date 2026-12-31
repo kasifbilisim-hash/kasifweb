@@ -11,7 +11,7 @@ import { DOMAIN_FEE_NOTE, getPackages } from "@/lib/packages";
 import { servicesContent } from "@/lib/services-content";
 
 const steps = [
-  { title: "Paketi seçin, abone olun", text: "Firma bilgilerinizi girer, sözleşmeleri onaylar ve kartınızla aboneliği başlatırsınız." },
+  { title: "WhatsApp'tan yazın", text: "Size uygun paketi ve koşulları WhatsApp üzerinden konuşup anlaşırız." },
   { title: "Taahhütnameyi imzalayın", text: "Firma bilgilerinizle hazırlanan taahhütnameyi indirir, kaşe ve imzayla yüklersiniz. Başlangıç formunu doldurursunuz." },
   { title: "Biz tasarlarız, siz onaylarsınız", text: "Tasarımı hazırlarız. Önizlemeyi panelden görür, onaylar ya da revizyon istersiniz." },
   { title: "Siteniz yayında", text: "Alan adınıza bağlar, yayına alırız. Google Ads paketindeyseniz reklamlar da başlar." },
@@ -20,7 +20,7 @@ const steps = [
 const facts = [
   { icon: "alan" as const, title: "Alan adı sizde", text: "Sizin adınıza kayıtlı olur, abonelik bitse de sizde kalır." },
   { icon: "reklam" as const, title: "Reklam bütçesi sizin", text: "Google harcaması kartınızdan doğrudan Google'a ödenir." },
-  { icon: "kart" as const, title: "Kart bilgisi bizde yok", text: "Ödeme iyzico'nun güvenli formunda alınır." },
+  { icon: "panel" as const, title: "Satın alma WhatsApp'tan", text: "Paketi ve koşulları WhatsApp'tan konuşuruz." },
   { icon: "iptal" as const, title: "Memnuniyet iptali", text: "12 ay içinde memnun kalmazsanız panelden talep açarsınız." },
 ];
 
@@ -59,7 +59,7 @@ export default async function Home() {
     ...packages.map((p, i) => (
       <div key={p.id} className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-12 pt-14 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
         <div>
-          <p className="ui inline-block bg-tabela px-3 py-1 text-sm text-murekkep">{p.billingType === "one_time" ? "Tek seferlik paket" : "Aylık abonelik"}</p>
+          <p className="ui inline-block bg-tabela px-3 py-1 text-sm text-murekkep">{p.billingType === "one_time" ? "Tek seferlik paket" : "12 aylık paket"}</p>
           <h2 className="display mt-6 text-[2.2rem] sm:text-5xl">{p.name}</h2>
           {p.summary ? <p className="mt-6 max-w-xl text-xl text-beyaz/85">{p.summary}</p> : null}
           {p.domainFeeExtra ? <p className="mt-6 text-beyaz/85">{DOMAIN_FEE_NOTE}</p> : null}
@@ -125,7 +125,7 @@ export default async function Home() {
           <div>
             <p className="ui text-sm text-soluk">Panel ve destek</p>
             <h3 className="display mt-2 text-3xl text-emaye">Her şey tek panelde</h3>
-            <p className="mt-4 text-lg">Projenizin hangi aşamada olduğunu görür, önizlemeyi onaylar, destek talebi açar, ödemelerinizi ve faturalarınızı indirirsiniz.</p>
+            <p className="mt-4 text-lg">Projenizin hangi aşamada olduğunu görür, önizlemeyi onaylar, destek talebi açar, faturalarınızı indirirsiniz.</p>
             <Link href="/hizmetler/bakim-ve-destek" className="ui mt-6 inline-block border-b-2 border-murekkep pb-0.5 hover:border-emaye hover:text-emaye">Bakım ve destek</Link>
           </div>
           <PanelMock />
@@ -193,9 +193,9 @@ export default async function Home() {
       {/* 6. Paketler */}
       <section className="border-y border-cizgi bg-kagit">
         <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-          <SectionHead title="Paketler" lead="Abonelik paketlerinde ödeme aylıktır ve taahhüt 12 aydır; tek seferlik paketlerde bir kez ödersiniz. Fiyat için arayın ya da WhatsApp'tan yazın." />
+          <SectionHead title="Paketler" lead="Abonelik paketlerinde taahhüt 12 aydır. Bilgi ve sipariş için WhatsApp'tan yazın." />
           <div className="mt-12"><PackageGrid packages={packages} /></div>
-          <p className="mt-8 max-w-3xl text-soluk">Bedel her ay kartınızdan iyzico aracılığıyla otomatik çekilir. 12 ay içinde memnun kalmazsanız panelden iptal talebi açabilirsiniz; talep ekibimizce değerlendirilir. <Link href="/yasal/iptal-iade" className="underline underline-offset-4">İptal ve iade koşulları</Link></p>
+          <p className="mt-8 max-w-3xl text-soluk">12 ay içinde memnun kalmazsanız panelden iptal talebi açabilirsiniz; talep ekibimizce değerlendirilir. <Link href="/yasal/iptal-iade" className="underline underline-offset-4">İptal ve iade koşulları</Link></p>
         </div>
       </section>
 
