@@ -36,8 +36,8 @@ const steps = [
 
 const faq = [
   { q: "Finora AKINSOFT kayıtlarımı değiştirir mi?", a: "Hayır. Finora veritabanınızı yalnızca okur; fatura, cari ya da stok kaydı açmaz, değiştirmez, silmez." },
-  { q: "Verilerim size ya da internete gider mi?", a: "Hayır. Raporlar kendi bilgisayarınızda hazırlanır. Program sitemize yalnızca lisans denetimi için bağlanır ve lisans seri numarası, cihaz kodu ile program sürümünü gönderir." },
-  { q: "İnternet olmadan çalışır mı?", a: "Evet. Veritabanınıza yerel ağdan ulaşıyorsanız raporlar internetsiz çalışır. E-posta göndermek için internet gerekir." },
+  { q: "Verilerim size ya da internete gider mi?", a: "Raporlar bilgisayarınızda hazırlanır. Lisans denetiminde Kaşif Yazılım’a lisans seri numarası, cihaz kodu ve program sürümü gönderilir. Google Drive yedeklemeyi açarsanız yedekler doğrudan bağladığınız Google hesabına yüklenir. E-posta ile gönderdiğiniz raporlar seçtiğiniz alıcılara gider." },
+  { q: "İnternet olmadan çalışır mı?", a: "Evet. Veritabanınıza yerel ağdan ulaşıyorsanız raporlar internetsiz çalışır. E-posta göndermek ve Google Drive’a yedek almak için internet gerekir." },
   { q: "Lisansım bitince ne olur?", a: "Bitişe 30 gün kala program uyarır. Bitişten sonra 15 gün daha kullanabilirsiniz. Sonra program yeni anahtar ister; ayarlarınız ve kayıtlı raporlarınız silinmez, anahtarı girince kaldığınız yerden devam edersiniz." },
   { q: "Bilgisayarımı değiştirirsem?", a: "Yeni bilgisayardaki cihaz kodunu bize iletin, lisansınızı oraya taşıyalım." },
   { q: "Finora, AKINSOFT'un ürünü mü?", a: "Hayır. Finora'yı Kaşif Yazılım geliştirdi. AKINSOFT Wolvox kullanan işletmeler içindir, Wolvox'un yerine geçmez." },
@@ -108,6 +108,57 @@ export default function FinoraPage() {
           </table>
         </div>
         <p className="mt-6">Bilgi ve sipariş için WhatsApp&apos;tan yazın; kullanıcı ve şube sayınıza göre teklif verelim.</p>
+      </section>
+
+      <section id="google-drive" className="mx-auto max-w-6xl px-5 pt-16">
+        <SectionHead title="Google Drive yedekleme ve gizlilik" />
+        <p className="mt-5 max-w-3xl text-lg">
+          Yedekleme isteğe bağlıdır. Finora’da kendi Google hesabınızı bağlayıp gün ve saat seçebilirsiniz.
+          Yedekler bilgisayarınızdan doğrudan hesabınızdaki Finora Yedekleri klasörüne gider.
+        </p>
+        <dl className="mt-8 grid gap-x-12 md:grid-cols-2">
+          <div className="border-t border-cizgi py-5">
+            <dt className="ui text-lg">Finora hangi dosyalara erişir?</dt>
+            <dd className="mt-2">
+              Google’ın drive.file izni, Finora’nın oluşturduğu veya uygulamayla açtığınız dosyalarla sınırlıdır.
+              Finora yedekleri listeler, yükler, günceller ve geri yüklemek için indirir. Google parolanızı almaz.
+              Bağlantı anahtarı Windows Kimlik Bilgileri Yöneticisi’nde saklanır.
+            </dd>
+          </div>
+          <div className="border-t border-cizgi py-5">
+            <dt className="ui text-lg">Yedeğin içinde ne var?</dt>
+            <dd className="mt-2">
+              Finora ayarları, müşteri adları, görüşme notları ve ödeme sözleri yedekte bulunabilir.
+              Finora yedeğine parolalar ve Wolvox veritabanı dahil edilmez. Yedek dosyası şifresizdir.
+              Yedek klasörünü paylaşmayın.
+            </dd>
+          </div>
+          <div className="border-t border-cizgi py-5">
+            <dt className="ui text-lg">Ek klasör seçersem ne olur?</dt>
+            <dd className="mt-2">
+              Seçtiğiniz klasörün ve alt klasörlerinin dosyaları içerikleri değiştirilmeden yüklenir.
+              Bilgisayardan sildiğiniz dosyaların Finora kopyaları sonraki başarılı eşitlemede Drive çöp kutusuna taşınır.
+              Gizli bilgi içeren klasörleri seçmeyin.
+            </dd>
+          </div>
+          <div className="border-t border-cizgi py-5">
+            <dt className="ui text-lg">Yedekler ne kadar saklanır?</dt>
+            <dd className="mt-2">
+              Finora her kurulumun son 14 uygulama yedeğini tutar, eskilerini Drive çöp kutusuna taşır.
+              Bu sınır ek klasöre uygulanmaz. Bağlantıyı kesmek yeni yüklemeleri durdurur.
+              Mevcut kopyaları Drive’dan silebilir, Google hesabınızdan erişimi kaldırabilirsiniz.
+            </dd>
+          </div>
+        </dl>
+        <p className="mt-3 max-w-3xl">
+          Yedek içeriği Kaşif Yazılım sunucularına gönderilmez. Google Drive verileri yalnızca yedekleme,
+          eşitleme ve geri yükleme için kullanılır. Destek için{" "}
+          <a className="underline underline-offset-4" href="mailto:kasifbilisim@gmail.com">kasifbilisim@gmail.com</a>.
+        </p>
+        <p className="mt-4 flex flex-wrap gap-5">
+          <Link href="/yasal/gizlilik-ve-cerez" className="underline underline-offset-4">Gizlilik ve çerez politikası</Link>
+          <Link href="/yasal/kullanim-kosullari" className="underline underline-offset-4">Kullanım koşulları</Link>
+        </p>
       </section>
 
       <section id="indir" className="on-gece bg-gece text-beyaz">
