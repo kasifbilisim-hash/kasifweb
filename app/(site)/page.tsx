@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { HeroScene } from "@/components/animated-visuals";
 import { ContactPair } from "@/components/contact-buttons";
@@ -17,6 +18,17 @@ const steps = [
   { title: "Siteniz yayında", text: "Alan adınıza bağlar, yayına alırız. Google Ads paketindeyseniz reklamlar da başlar." },
 ];
 
+const finoraPoints = [
+  { title: "Söz verilen gün listede", text: "Müşteri \"cuma öderim\" dediyse cuma günü arama listesinin başında görünür." },
+  { title: "Tahmini net kâr", text: "Satıştan maliyeti ve giderleri düşer, elinizde kalanı gösterir." },
+  { title: "Kayıtlarınıza dokunmaz", text: "Wolvox veritabanını yalnızca okur; fatura, cari ya da stok kaydı değiştirmez." },
+];
+
+const homeFaq = [
+  { q: "Kaşif Finora nedir?", a: "AKINSOFT Wolvox kullanan işletmeler için geliştirdiğimiz Windows programıdır. Kâr, cari, stok ve kasa raporlarını hazırlar, tahsilat aramalarınızı takip eder. Wolvox'un yerine geçmez." },
+  ...faqItems.slice(0, 5),
+];
+
 const facts = [
   { icon: "alan" as const, title: "Alan adı sizde", text: "Sizin adınıza kayıtlı olur, abonelik bitse de sizde kalır." },
   { icon: "reklam" as const, title: "Reklam bütçesi sizin", text: "Google harcaması kartınızdan doğrudan Google'a ödenir." },
@@ -29,12 +41,29 @@ export default async function Home() {
 
   const variants = ["mobilya", "hukuk", "klinik"] as const;
 
-  const slideLabels = ["Kaşif Yazılım", ...packages.map((p) => p.name)];
+  const slideLabels = ["Kaşif Finora", "Kaşif Yazılım", ...packages.map((p) => p.name)];
   const slides = [
+    <div key="finora" className="mx-auto grid h-full max-w-6xl items-center gap-12 px-5 pb-12 pt-14 lg:grid-cols-[1fr_1.15fr] lg:pt-20">
+      <div>
+        <p className="ui inline-block bg-tabela px-3 py-1 text-sm text-murekkep">Kaşif Finora: AKINSOFT Wolvox için</p>
+        <h1 className="display giris mt-6 text-[2.4rem] sm:text-5xl">Ne kazandınız, kim ödemedi? Tek ekranda.</h1>
+        <p className="mt-7 max-w-xl text-xl text-beyaz/85">
+          Finora, Wolvox verinizi okuyup kârınızı, geciken alacaklarınızı ve bugün aranacak müşterileri gösterir. 30 gün deneyebilirsiniz.
+        </p>
+        <div className="mt-9">
+          <ContactPair surface="dark" message="Merhaba, Kaşif Finora hakkında bilgi almak istiyorum." />
+          <p className="mt-5"><Link href="/finora" className="ui underline underline-offset-4 hover:text-tabela">Finora&apos;yı inceleyin</Link></p>
+        </div>
+      </div>
+      <figure>
+        <Image src="/finora/ana-ekran.png" alt="Finora ana sayfası: kârlılık özeti, modüller ve göstergeler" width={1600} height={1000} sizes="(min-width: 1024px) 600px, 100vw" className="h-auto w-full border-2 border-beyaz/30" priority />
+        <figcaption className="mt-3 text-sm text-beyaz/70">Ekrandaki firma ve tutarlar örnektir.</figcaption>
+      </figure>
+    </div>,
     <div key="marka" className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-12 pt-14 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
       <div>
         <p className="ui inline-block bg-tabela px-3 py-1 text-sm text-murekkep">Gaziantep: web, yazılım ve bilgi işlem</p>
-        <h1 className="display giris mt-6 text-[2.4rem] sm:text-6xl">Siteniz, programınız, bilgisayarınız: tek firmadan.</h1>
+        <h2 className="display mt-6 text-[2.4rem] sm:text-6xl">Siteniz, programınız, bilgisayarınız: tek firmadan.</h2>
         <p className="mt-7 max-w-xl text-xl text-beyaz/85">
           Web sitesi paketlerinin yanında AKINSOFT çözümleri, bilgisayar servisi, siber güvenlik, bulut yedekleme ve sunucu işlerinizi yapıyoruz.
         </p>
@@ -86,53 +115,36 @@ export default async function Home() {
 
   return (
     <>
-      {/* 1. İlk ekran: kayar alan. Marka slaytı + her paket için bir slayt */}
+      {/* 1. İlk ekran: kayar alan. Finora, marka ve her paket için bir slayt */}
       <section aria-label="Öne çıkanlar" className="on-gece overflow-hidden bg-gece text-beyaz">
         <HeroSlider labels={slideLabels} slides={slides} />
       </section>
 
-      {/* 2. Güven şeridi */}
+      {/* 2. Finora: firmanın kendi programı */}
       <section className="border-b border-cizgi bg-beyaz">
-        <ul className="mx-auto grid max-w-6xl divide-cizgi px-5 sm:grid-cols-2 sm:divide-x lg:grid-cols-4">
-          {facts.map((f) => (
-            <li key={f.title} className="flex gap-4 py-7 sm:px-6 first:sm:pl-0">
-              <span className="text-emaye"><Pictogram name={f.icon} className="h-8 w-8" /></span>
-              <span>
-                <span className="ui block">{f.title}</span>
-                <span className="mt-1 block text-[0.95rem] text-soluk">{f.text}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* 3. Hizmetler: görselle birlikte */}
-      <section className="mx-auto max-w-6xl space-y-20 px-5 py-20 md:py-28">
-        <SectionHead title="Web sitesi" lead="Siteyi kurmak ve sonrasını üstlenmek." />
-
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <div>
-            <p className="ui text-sm text-soluk">Web sitesi</p>
-            <h3 className="display mt-2 text-3xl text-emaye">Hazır şablon değil, firmanıza özel</h3>
-            <p className="mt-4 text-lg">Sektörünüzü ve müşterinizi dinleyip siteyi sıfırdan tasarlarız. Mobil uyumlu, hızlı ve arama motorlarının anlayacağı biçimde yayına alırız.</p>
-            <Link href="/hizmetler/kurumsal-web-sitesi" className="ui mt-6 inline-block border-b-2 border-murekkep pb-0.5 hover:border-emaye hover:text-emaye">Kurumsal web sitesi hizmeti</Link>
-            <p className="mt-4 text-soluk">Ayrıca: <Link href="/hizmetler/google-ads-yonetimi" className="underline underline-offset-4">Google Ads yönetimi</Link></p>
+        <div className="mx-auto max-w-6xl px-5 py-20 md:py-24">
+          <SectionHead title="Bugün kimi aramalısınız?" lead="Finora'nın Tahsilat Takibi, vadesi geçen alacakları Wolvox'tan okur ve arama listesini hazırlar." />
+          <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1.7fr_1fr]">
+            <figure>
+              <Image src="/finora/tahsilat.png" alt="Finora Tahsilat Takibi ekranı: aranacak müşteriler, ödeme sözleri ve geciken tutarlar" width={1600} height={1000} sizes="(min-width: 1024px) 700px, 100vw" className="h-auto w-full border border-cizgi" />
+              <figcaption className="mt-3 text-sm text-soluk">Ekrandaki firma, müşteri ve tutarlar örnektir.</figcaption>
+            </figure>
+            <div>
+              <dl>
+                {finoraPoints.map((f) => (
+                  <div key={f.title} className="border-t border-cizgi py-5">
+                    <dt className="ui text-xl text-emaye">{f.title}</dt>
+                    <dd className="mt-1">{f.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Link href="/finora" className="ui mt-3 inline-block bg-dugme px-6 py-3 text-beyaz hover:bg-murekkep">Finora&apos;yı inceleyin</Link>
+            </div>
           </div>
-          <SiteMock variant="hukuk" />
-        </div>
-
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <div>
-            <p className="ui text-sm text-soluk">Panel ve destek</p>
-            <h3 className="display mt-2 text-3xl text-emaye">Her şey tek panelde</h3>
-            <p className="mt-4 text-lg">Projenizin hangi aşamada olduğunu görür, önizlemeyi onaylar, destek talebi açar, faturalarınızı indirirsiniz.</p>
-            <Link href="/hizmetler/bakim-ve-destek" className="ui mt-6 inline-block border-b-2 border-murekkep pb-0.5 hover:border-emaye hover:text-emaye">Bakım ve destek</Link>
-          </div>
-          <PanelMock />
         </div>
       </section>
 
-      {/* Diğer hizmetler: program, servis, güvenlik ve altyapı */}
+      {/* 3. Bilgi işlem: program, servis, güvenlik ve altyapı */}
       <section className="border-t border-cizgi bg-kagit">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:py-24 lg:grid-cols-[1.4fr_1fr]">
           <div>
@@ -159,7 +171,47 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 4. Süreç */}
+      {/* 4. Web sitesi: görselle birlikte */}
+      <section className="mx-auto max-w-6xl space-y-20 px-5 py-20 md:py-28">
+        <SectionHead title="Web sitesi" lead="Siteyi kurmak ve sonrasını üstlenmek." />
+
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <p className="ui text-sm text-soluk">Web sitesi</p>
+            <h3 className="display mt-2 text-3xl text-emaye">Hazır şablon değil, firmanıza özel</h3>
+            <p className="mt-4 text-lg">Sektörünüzü ve müşterinizi dinleyip siteyi sıfırdan tasarlarız. Mobil uyumlu, hızlı ve arama motorlarının anlayacağı biçimde yayına alırız.</p>
+            <Link href="/hizmetler/kurumsal-web-sitesi" className="ui mt-6 inline-block border-b-2 border-murekkep pb-0.5 hover:border-emaye hover:text-emaye">Kurumsal web sitesi hizmeti</Link>
+            <p className="mt-4 text-soluk">Ayrıca: <Link href="/hizmetler/google-ads-yonetimi" className="underline underline-offset-4">Google Ads yönetimi</Link></p>
+          </div>
+          <SiteMock variant="hukuk" />
+        </div>
+
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <p className="ui text-sm text-soluk">Panel ve destek</p>
+            <h3 className="display mt-2 text-3xl text-emaye">Her şey tek panelde</h3>
+            <p className="mt-4 text-lg">Projenizin hangi aşamada olduğunu görür, önizlemeyi onaylar, destek talebi açar, faturalarınızı indirirsiniz.</p>
+            <Link href="/hizmetler/bakim-ve-destek" className="ui mt-6 inline-block border-b-2 border-murekkep pb-0.5 hover:border-emaye hover:text-emaye">Bakım ve destek</Link>
+          </div>
+          <PanelMock />
+        </div>
+      </section>
+
+      {/* 5. Örnek tasarımlar */}
+      <section className="mx-auto max-w-6xl px-5 pb-20 md:pb-28">
+        <SectionHead title="Farklı sektörler, farklı yüzler" lead="Her site firmasına göre tasarlanır. Aşağıdakiler örnek tasarımdır, müşteri çalışması değildir." />
+        <div className="mt-12 grid gap-8 md:grid-cols-3">
+          {(["mobilya", "hukuk", "klinik"] as const).map((v) => (
+            <figure key={v}>
+              <SiteMock variant={v} compact />
+              <figcaption className="mt-3 text-sm text-soluk">Örnek tasarım</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mt-8"><Link href="/referanslar" className="ui border-b-2 border-murekkep pb-0.5 hover:border-emaye hover:text-emaye">Referanslar</Link></p>
+      </section>
+
+      {/* 6. Süreç */}
       <section className="on-gece bg-gece text-beyaz">
         <div className="mx-auto max-w-6xl px-5 py-20 md:py-24">
           <SectionHead light title="Web paketinde dört adımda yayında" lead="Siz yalnızca bilgilerinizi ve onayınızı verirsiniz." />
@@ -176,30 +228,27 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 5. Örnek tasarımlar */}
-      <section className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-        <SectionHead title="Farklı sektörler, farklı yüzler" lead="Her site firmasına göre tasarlanır. Aşağıdakiler örnek tasarımdır, müşteri çalışması değildir." />
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
-          {(["mobilya", "hukuk", "klinik"] as const).map((v) => (
-            <figure key={v}>
-              <SiteMock variant={v} compact />
-              <figcaption className="mt-3 text-sm text-soluk">Örnek tasarım</figcaption>
-            </figure>
-          ))}
-        </div>
-        <p className="mt-8"><Link href="/referanslar" className="ui border-b-2 border-murekkep pb-0.5 hover:border-emaye hover:text-emaye">Referanslar</Link></p>
-      </section>
-
-      {/* 6. Paketler */}
+      {/* 7. Paketler */}
       <section className="border-y border-cizgi bg-kagit">
         <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-          <SectionHead title="Paketler" lead="Abonelik paketlerinde taahhüt 12 aydır. Bilgi ve sipariş için WhatsApp'tan yazın." />
+          <SectionHead title="Web sitesi paketleri" lead="Abonelik paketlerinde taahhüt 12 aydır. Bilgi ve sipariş için WhatsApp'tan yazın." />
           <div className="mt-12"><PackageGrid packages={packages} /></div>
+        <ul className="mt-12 grid divide-cizgi border-y border-cizgi sm:grid-cols-2 sm:divide-x lg:grid-cols-4">
+          {facts.map((f) => (
+            <li key={f.title} className="flex gap-4 py-7 sm:px-6 first:sm:pl-0">
+              <span className="text-emaye"><Pictogram name={f.icon} className="h-8 w-8" /></span>
+              <span>
+                <span className="ui block">{f.title}</span>
+                <span className="mt-1 block text-[0.95rem] text-soluk">{f.text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
           <p className="mt-8 max-w-3xl text-soluk">12 ay içinde memnun kalmazsanız panelden iptal talebi açabilirsiniz; talep ekibimizce değerlendirilir. <Link href="/yasal/iptal-iade" className="underline underline-offset-4">İptal ve iade koşulları</Link></p>
         </div>
       </section>
 
-      {/* 7. Blog */}
+      {/* 8. Blog */}
       {posts.length > 0 ? (
         <section className="mx-auto max-w-6xl px-5 py-20 md:py-28">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -221,7 +270,7 @@ export default async function Home() {
         </section>
       ) : null}
 
-      {/* 8. SSS: ortalı tek sütun */}
+      {/* 9. SSS: ortalı tek sütun */}
       <section className="mx-auto max-w-3xl px-5 pb-20 md:pb-28">
         <div className="text-center">
           <h2 className="display text-3xl text-emaye sm:text-4xl">Sık sorulanlar</h2>
@@ -230,7 +279,7 @@ export default async function Home() {
           </p>
         </div>
         <div className="mt-10">
-          <Faq items={faqItems.slice(0, 6)} />
+          <Faq items={homeFaq} />
         </div>
         <p className="mt-6 text-center">
           <Link href="/sss" className="ui border-b-2 border-murekkep pb-0.5 hover:border-emaye hover:text-emaye">Tüm sorular</Link>

@@ -72,8 +72,8 @@ export const mesafeliSatis: LegalDoc = {
       heading: "Bedel ve ödeme",
       paragraphs: [
         "Aylık hizmet bedeli, sipariş sırasında seçilen paketin sitede gösterilen bedelidir. Fiyatlara KDV dahil değildir; fatura yürürlükteki oranda KDV eklenerek düzenlenir; bu durum sipariş ekranında da belirtilir.",
-        "Bedel, taahhüt süresince her ay ALICI'nın kartından 6493 sayılı Kanun kapsamında faaliyet gösteren ödeme kuruluşu iyzico aracılığıyla otomatik olarak tahsil edilir. Kart bilgileri SATICI tarafından görülmez ve saklanmaz; yalnızca iyzico'nun güvenli ödeme formuna girilir. ALICI, kartının her ay otomatik olarak borçlandırılacağını bilerek ve açıkça kabul eder.",
-        "Aylık çekim başarısız olursa iyzico çekimi yeniden dener ve ALICI'ya kartını panelden güncelleme imkanı verilir. Ödeme makul bir süre içinde alınamazsa SATICI, ALICI'ya bildirimde bulunarak hizmeti ödeme alınana kadar askıya alabilir; ödenmeyen aylar için bedel talep hakkı saklıdır.",
+        "Bedel, taahhüt süresince her ay ALICI'nın kartından 6493 sayılı Kanun kapsamında faaliyet gösteren anlaşmalı ödeme kuruluşu aracılığıyla otomatik olarak tahsil edilir. Kart bilgileri SATICI tarafından görülmez ve saklanmaz; yalnızca ödeme kuruluşunun güvenli ödeme formuna girilir. ALICI, kartının her ay otomatik olarak borçlandırılacağını bilerek ve açıkça kabul eder.",
+        "Aylık çekim başarısız olursa ödeme kuruluşu çekimi yeniden dener ve ALICI'ya kartını panelden güncelleme imkanı verilir. Ödeme makul bir süre içinde alınamazsa SATICI, ALICI'ya bildirimde bulunarak hizmeti ödeme alınana kadar askıya alabilir; ödenmeyen aylar için bedel talep hakkı saklıdır.",
         "Faturalar ödeme sonrasında hazırlanır ve ALICI'nın panelinden indirilebilir.",
       ],
     },
@@ -118,14 +118,14 @@ export const mesafeliSatis: LegalDoc = {
       heading: "Cayma hakkı ve iptal",
       paragraphs: [
         "ALICI tüketici sıfatını taşıyorsa, sözleşmenin kurulduğu tarihten itibaren on dört gün içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin cayma hakkını kullanabilir. Hizmet sözleşmelerinde, ALICI'nın onayıyla cayma süresi dolmadan hizmetin ifasına başlanması halinde, cayma hakkının kullanılması durumunda ALICI cayma bildirimine kadar ifa edilen hizmetin bedelini öder. Hizmet ifa edildikten sonra cayma hakkı Mesafeli Sözleşmeler Yönetmeliği'nin 15. maddesindeki istisnalar çerçevesinde sona erebilir.",
-        "ALICI, sözleşmenin ayrılmaz parçası olan Ön Bilgilendirme Formu'nda ve İptal, Cayma ve İade Koşulları sayfasında anlatılan usulle cayma hakkını kullanabilir. Bu hakkın yanı sıra SATICI, taahhüt süresi içinde memnun kalmayan ALICI'ya sözleşmesel memnuniyet iptali imkanı tanır: ALICI panelinden gerekçeli iptal talebi açar; talep SATICI yetkilisince değerlendirilir ve onaylanırsa iyzico aboneliği iptal edilip hizmetler sona erdirilir. İptal talebi açmak aboneliği kendiliğinden sonlandırmaz; onay verilene kadar hizmet ve aylık çekim devam eder.",
+        "ALICI, sözleşmenin ayrılmaz parçası olan Ön Bilgilendirme Formu'nda ve İptal, Cayma ve İade Koşulları sayfasında anlatılan usulle cayma hakkını kullanabilir. Bu hakkın yanı sıra SATICI, taahhüt süresi içinde memnun kalmayan ALICI'ya sözleşmesel memnuniyet iptali imkanı tanır: ALICI panelinden gerekçeli iptal talebi açar; talep SATICI yetkilisince değerlendirilir ve onaylanırsa abonelik iptal edilip hizmetler sona erdirilir. İptal talebi açmak aboneliği kendiliğinden sonlandırmaz; onay verilene kadar hizmet ve aylık çekim devam eder.",
       ],
     },
     {
       heading: "Sözleşmenin sona ermesi",
       paragraphs: [
         "Sözleşme; tarafların anlaşması, memnuniyet iptalinin onaylanması, taahhüt süresi sonunda ALICI'nın aboneliği sonlandırması veya haklı fesih sebepleriyle sona erer. Haklı fesih halleri; ödemenin uzun süre alınamaması, ALICI'nın hukuka aykırı içerik sağlaması, gerçek dışı bilgi vermesi ve sözleşmeye aykırılığın bildirime rağmen giderilmemesidir.",
-        "Sona erme halinde SATICI ALICI'nın alan adı ile içeriklerinin teslimi konusunda makul destek verir; iyzico aboneliği iptal edilir. Önceden ödenmiş ve ifa edilmiş dönemlerin bedeli, İptal, Cayma ve İade Koşulları'nda belirtilen haller dışında iade edilmez.",
+        "Sona erme halinde SATICI ALICI'nın alan adı ile içeriklerinin teslimi konusunda makul destek verir; abonelik iptal edilir. Önceden ödenmiş ve ifa edilmiş dönemlerin bedeli, İptal, Cayma ve İade Koşulları'nda belirtilen haller dışında iade edilmez.",
       ],
     },
     {
@@ -186,7 +186,7 @@ export const onBilgilendirme: LegalDoc = {
       heading: "Toplam bedel, ödeme ve taahhüt",
       paragraphs: [
         "Aylık hizmet bedeli, sipariş ekranında seçtiğiniz paketin bedelidir; fiyatlara KDV dahil değildir; fatura yürürlükteki oranda KDV eklenerek düzenlenir. Abonelik 12 aylık taahhüt içerir; toplam yükümlülük, aylık bedelin on iki ayla çarpımıdır.",
-        "Bedel, taahhüt süresince her ay kartınızdan iyzico aracılığıyla otomatik olarak çekilir. Ödeme yöntemi: kredi veya banka kartı. Taksit uygulanmaz, bedel aylık eşit tutarlarla tahsil edilir.",
+        "Bedel, taahhüt süresince her ay kartınızdan anlaşmalı ödeme kuruluşu aracılığıyla otomatik olarak çekilir. Ödeme yöntemi: kredi veya banka kartı. Taksit uygulanmaz, bedel aylık eşit tutarlarla tahsil edilir.",
         "Google Ads reklam bütçesi aylık bedele dahil değildir; reklam harcamanız kartınızdan doğrudan Google'a ödenir.",
         "Pakette \"+ alan adı ücreti\" belirtilmişse alan adı kayıt ve yenileme ücreti paket bedeline dahil değildir; kayıttan önce size bildirilir ve onayınızla alınır.",
         "Sipariş ekranındaki toplam bedel ve ödeme planı, bu formdaki bilgilerin güncel halidir.",
@@ -256,7 +256,7 @@ export const iptalIade: LegalDoc = {
       heading: "Memnuniyet iptali",
       paragraphs: [
         "12 aylık taahhüt süresi içinde hizmetten memnun kalmazsanız panelinizden iptal talebi açabilirsiniz. İptal nedeninizi yazmanız gerekir; böylece sorunu çözme veya hizmeti iyileştirme fırsatı buluruz.",
-        "İptal talebi aboneliği anında sonlandırmaz. Talebiniz ekibimize iletilir ve yöneticimiz tarafından değerlendirilir. Onaylanırsa iyzico aboneliğiniz iptal edilir, aylık çekim durur ve hizmetlerimiz sona erer; kabul edilmezse nedeni size yazılı olarak bildirilir ve abonelik devam eder. Karar verilene kadar hizmet ve aylık çekim sürer.",
+        "İptal talebi aboneliği anında sonlandırmaz. Talebiniz ekibimize iletilir ve yöneticimiz tarafından değerlendirilir. Onaylanırsa aboneliğiniz iptal edilir, aylık çekim durur ve hizmetlerimiz sona erer; kabul edilmezse nedeni size yazılı olarak bildirilir ve abonelik devam eder. Karar verilene kadar hizmet ve aylık çekim sürer.",
         "Onaylanan memnuniyet iptalinde, iptal tarihinden sonraki dönemler için ödeme alınmaz. Ödenmiş ve hizmeti sunulmuş aylar iade edilmez.",
       ],
     },
@@ -287,7 +287,7 @@ export const iptalIade: LegalDoc = {
     {
       heading: "İade nasıl yapılır",
       paragraphs: [
-        "İadeler, ödemenin yapıldığı karta, iade onayından itibaren en geç 14 gün içinde iyzico aracılığıyla yapılır. Bankanıza bağlı olarak kart ekstrenize yansıması ek süre alabilir. Kısmi iade tutarı ve hesabı size yazılı olarak bildirilir.",
+        "İadeler, ödemenin yapıldığı karta, iade onayından itibaren en geç 14 gün içinde ödeme kuruluşu aracılığıyla yapılır. Bankanıza bağlı olarak kart ekstrenize yansıması ek süre alabilir. Kısmi iade tutarı ve hesabı size yazılı olarak bildirilir.",
       ],
     },
     {
@@ -317,7 +317,7 @@ export const kvkk: LegalDoc = {
         "Müşteri işlemi: aldığınız paket, abonelik ve ödeme durumu, destek talepleri ve mesajlar, panelde yaptığınız işlemler, yüklediğiniz belgeler (taahhütname, logo, fotoğraf, fatura)",
         "İşlem güvenliği: IP adresi, tarayıcı bilgisi, oturum kayıtları, sözleşme onay kayıtları (belge, sürüm, tarih, IP)",
         "Finora lisansı: lisans seri numarası, bilgisayarınızın cihaz kodu, program sürümü ve son denetim zamanı. Muhasebe programınızdaki kayıtlar bize iletilmez",
-        "Ödeme: kart bilgileriniz yalnızca ödeme kuruluşu iyzico'nun güvenli formuna girilir ve bizde saklanmaz; biz yalnızca ödemenin sonucunu, tutarını ve tarihini alırız",
+        "Ödeme: kart bilgileriniz yalnızca anlaşmalı ödeme kuruluşunun güvenli formuna girilir ve bizde saklanmaz; biz yalnızca ödemenin sonucunu, tutarını ve tarihini alırız",
         "Başlangıç formu: sitenizde ve reklamlarınızda kullanılacak firma tanıtımı, sektör, hizmetler, bölge, alan adı ve reklam hedefleri gibi bilgiler",
       ],
     },
@@ -349,7 +349,7 @@ export const kvkk: LegalDoc = {
       heading: "Verilerin aktarıldığı taraflar",
       paragraphs: ["Verileriniz, hizmetin gerektirdiği ölçüde ve yalnızca aşağıdaki alıcı gruplarına aktarılır:"],
       list: [
-        "Ödeme kuruluşu: iyzico (kart tahsilatı ve abonelik yönetimi)",
+        "Anlaşmalı ödeme kuruluşu (kart tahsilatı ve abonelik yönetimi)",
         "Altyapı ve hizmet sağlayıcılar: barındırma ve dosya depolama (Vercel), veritabanı (Neon), e-posta gönderimi (Resend). Bu sağlayıcıların sunucuları yurt dışında olabilir",
         "Reklam hizmeti alıyorsanız: Google (Google Ads hesabınızın kurulması ve yönetilmesi için gerekli bilgiler)",
         "Mali müşavir ve denetçiler, hukuk danışmanları",
@@ -407,7 +407,7 @@ export const gizlilik: LegalDoc = {
       paragraphs: ["Çerez listesi:"],
       list: [
         "Oturum çerezi (zorunlu): giriş yaptığınızda oluşturulur, panelde kimliğinizi doğrulamak için kullanılır, çıkış yaptığınızda veya süresi dolduğunda silinir.",
-        "Üçüncü taraf çerezleri: ödeme sırasında iyzico'nun güvenli ödeme formu, kendi güvenlik ve işlem çerezlerini kullanabilir. Bu çerezler iyzico'nun politikalarına tabidir.",
+        "Üçüncü taraf çerezleri: ödeme sırasında ödeme kuruluşunun güvenli ödeme formu, kendi güvenlik ve işlem çerezlerini kullanabilir. Bu çerezler ödeme kuruluşunun politikalarına tabidir.",
       ],
     },
     {

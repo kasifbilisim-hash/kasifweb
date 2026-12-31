@@ -2,7 +2,7 @@ export const site = {
   name: "Kaşif Yazılım",
   url: "https://www.kasifyazilim.com.tr",
   description:
-    "Gaziantep'te web sitesi ve Google Ads, AKINSOFT bayiliği, bilgisayar teknik servisi, siber güvenlik, bulut yedekleme ve sunucu hizmetleri.",
+    "AKINSOFT Wolvox için Kaşif Finora rapor ve tahsilat programı. Gaziantep'te AKINSOFT bayiliği, web sitesi, bilgisayar teknik servisi, siber güvenlik, bulut yedekleme ve sunucu hizmetleri.",
   email: "info@kasifbilisim.com.tr",
   phone: "+90 541 323 89 06",
   // WhatsApp için ayrı numara gerekirse buraya yazın; boşsa telefonla aynı numara kullanılır.
@@ -72,6 +72,7 @@ export const serviceMenu: { title: string; items: NavItem[]; also?: NavItem }[] 
 export const services: NavItem[] = serviceMenu.flatMap((g) => (g.also ? [...g.items, g.also] : g.items));
 
 export const nav: NavItem[] = [
+  { href: "/finora", label: "Finora" },
   { href: "/hizmetler", label: "Hizmetler" },
   { href: "/nasil-calisir", label: "Nasıl çalışır" },
   { href: "/paketler", label: "Paketler" },
@@ -83,7 +84,7 @@ export const nav: NavItem[] = [
 
 /** Alt bilgide ana menüye ek olarak gösterilen sayfalar. */
 export const footerPages: NavItem[] = [
-  ...nav.filter((n) => n.href !== "/hizmetler"),
+  ...nav.filter((n) => n.href !== "/hizmetler" && n.href !== "/finora"), // Finora alt bilgide hizmetler arasındadır
   { href: "/sss", label: "Sık sorulan sorular" },
 ];
 

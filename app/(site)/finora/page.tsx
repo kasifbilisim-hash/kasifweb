@@ -10,13 +10,14 @@ import { getRelease } from "@/lib/finora/release";
 
 export const metadata: Metadata = {
   title: "Kaşif Finora",
-  description: "AKINSOFT Wolvox verilerinizi okuyan rapor programı: kâr, cari, stok, kasa, çek ve şube raporları, cari ekstre, uyarılar ve otomatik rapor.",
+  description: "AKINSOFT Wolvox verilerinizi okuyan rapor ve tahsilat programı: kâr, cari, stok, kasa, çek ve şube raporları, tahsilat takibi, cari ekstre ve uyarılar.",
   alternates: { canonical: "/finora" },
 };
 
 const WA = "Merhaba, Kaşif Finora hakkında bilgi almak istiyorum.";
 
 const does = [
+  { title: "Tahsilat takibi", text: "Bugün aranacak müşterileri sıralar. Verilen ödeme sözünü kaydeder, günü gelince müşteriyi yeniden listeye alır, ödeme Wolvox'a işlenince sözü kapatır." },
   { title: "Kâr hesabı", text: "Satıştan maliyeti ve giderleri düşer, kalan kârı gösterir. Hangi giderin sayılmayacağını siz seçersiniz; seçiminiz raporda yazar." },
   { title: "Hazır raporlar", text: "Satış, alış, cari, stok, kasa, banka, çek ve senet, sipariş, teklif, servis. Hepsi Excel'e ve PDF'e aktarılır." },
   { title: "Kendi raporunuz", text: "Sütunları ve süzgeçleri seçer, raporu kaydeder, isterseniz diğer kullanıcılarla paylaşırsınız." },
@@ -67,7 +68,7 @@ export default function FinoraPage() {
 
       <section className="mx-auto max-w-6xl px-5 py-16">
         <figure>
-          <Image src="/finora/rapor.png" alt="Finora rapor ekranı: solda menü, ortada rapor tablosu" width={1600} height={1000} className="h-auto w-full border border-cizgi" priority />
+          <Image src="/finora/ana-ekran.png" alt="Finora ana sayfası: kârlılık özeti, modüller ve göstergeler" width={1600} height={1000} className="h-auto w-full border border-cizgi" priority />
           <figcaption className="mt-3 text-soluk">Ekran görüntüsündeki firma, müşteri ve tutarlar örnektir.</figcaption>
         </figure>
       </section>
@@ -84,6 +85,14 @@ export default function FinoraPage() {
             ))}
           </dl>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pt-16">
+        <SectionHead title="Tahsilat takibi" lead="Kimin ne kadar geciktiği, kimin hangi gün ödeme sözü verdiği aynı listede." />
+        <figure className="mt-8">
+          <Image src="/finora/tahsilat.png" alt="Finora Tahsilat Takibi ekranı: aranacak müşteriler, ödeme sözleri ve geciken tutarlar" width={1600} height={1000} className="h-auto w-full border border-cizgi" />
+          <figcaption className="mt-3 text-soluk">Ekrandaki firma, müşteri ve tutarlar örnektir.</figcaption>
+        </figure>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16">
