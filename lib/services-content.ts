@@ -3,7 +3,7 @@ import type { FaqItem } from "@/components/faq";
 export type ServiceGroupId = "web" | "isletme" | "altyapi";
 
 export const serviceGroups: { id: ServiceGroupId; title: string; lead: string }[] = [
-  { id: "web", title: "Web", lead: "Sitenizi kurar, Google'da bulunabilmesi için hazırlarız. Abonelik ve tek seferlik paketlerimiz vardır." },
+  { id: "web", title: "Web", lead: "Sitenizi kurar, Google'da bulunabilmesi için hazırlarız. Paketlerimiz 12 aylıktır." },
   { id: "isletme", title: "Program, bilgisayar ve destek", lead: "AKINSOFT programları, bilgisayar servisi ve 12 aylık bakım anlaşması." },
   { id: "altyapi", title: "Güvenlik, yedek ve sunucu", lead: "Verinizi koruyan, yedekleyen ve çalıştıran altyapı." },
 ];
@@ -64,7 +64,7 @@ export const servicesContent: Service[] = [
       { q: "Metinleri ben mi yazacağım?", a: "İsterseniz siz gönderirsiniz, isterseniz bizden yazmamızı istersiniz. Başlangıç formunda bunu seçersiniz." },
       { q: "Siteyi sonradan değiştirebilir miyim?", a: "Evet. Metin, görsel ve küçük düzen değişikliklerini panelden talep olarak iletirsiniz, abonelik süresince bizim tarafımızdan yapılır." },
     ],
-    seoDescription: "Firmanıza özel tasarlanan, yayına alınan ve bakımı yapılan kurumsal web sitesi. Abonelik ya da tek seferlik paket, alan adı sizde kalır.",
+    seoDescription: "Firmanıza özel tasarlanan, yayına alınan ve bakımı yapılan kurumsal web sitesi. 12 aylık paket, alan adı sizde kalır.",
   },
   {
     slug: "google-ads-yonetimi",
