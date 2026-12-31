@@ -1,6 +1,6 @@
 # Taahhütname
 
-Sürüm: v1-2026-10
+Sürüm: v2-2026-12
 
 Bu taahhütname, hizmet sağlayıcı ile müşteri arasında kurulan abonelik hizmetinin temel şartlarını özetler ve müşterinin 12 aylık taahhüdünü belgeler. Müşterinin sipariş sırasında onayladığı Mesafeli Hizmet Satış Sözleşmesi ve Ön Bilgilendirme Formu geçerliliğini korur; bu belge onları tamamlar.
 
@@ -23,7 +23,7 @@ Hizmet, seçilen paketin sitedeki tanımına göre müşterinin kurumsal web sit
 
 ## 3. Taahhüt ve ödeme
 
-Müşteri, hizmet bedelini {{commitment_months}} ay boyunca ödemeyi taahhüt eder. Bedel, her ay müşterinin kartından iyzico aracılığıyla otomatik olarak tahsil edilir; kart bilgileri hizmet sağlayıcı tarafından görülmez ve saklanmaz. Taahhüt süresi içinde aylık bedel artırılmaz.
+Müşteri, hizmet bedelini {{commitment_months}} ay boyunca ödemeyi taahhüt eder. Bedel, her ay müşterinin kartından anlaşmalı ödeme kuruluşu aracılığıyla otomatik olarak tahsil edilir; kart bilgileri hizmet sağlayıcı tarafından görülmez ve saklanmaz. Taahhüt süresi içinde aylık bedel artırılmaz.
 
 Aylık çekimin başarısız olması halinde müşteri kartını panelinden güncelleyebilir. Ödeme makul süre içinde alınamazsa hizmet sağlayıcı, bildirimde bulunarak hizmeti ödeme alınana kadar askıya alabilir.
 

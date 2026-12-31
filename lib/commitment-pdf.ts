@@ -62,7 +62,7 @@ export function wrapText(text: string, font: PDFFont, size: number, maxWidth: nu
 }
 
 export async function loadTemplate(): Promise<string> {
-  return readFile(path.join(process.cwd(), "docs", "taahhutname.md"), "utf8");
+  return (await readFile(path.join(process.cwd(), "docs", "taahhutname.md"), "utf8")).replace(/\r\n/g, "\n");
 }
 
 async function loadFonts(pdf: PDFDocument) {
